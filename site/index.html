@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en"
+  ><head
+    ><meta charset="UTF-8" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" /><meta
+      name="description"
+      content="Edit a live WordPress page without changing it: hold the change in a version, preview it across the whole site, and publish once a reviewer approves." /><meta
+      name="robots"
+      content="noindex, nofollow" /><title
+      >SignoffWP: content approval and site preview for WordPress</title
+    ><link rel="canonical" href="https://signoffwp.com/" /><link
+      rel="alternate"
+      hreflang="en"
+      href="https://signoffwp.com/" /><link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://signoffwp.com/zh-cn/" /><link
+      rel="alternate"
+      hreflang="zh-Hant"
+      href="https://signoffwp.com/zh-tw/" /><link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://signoffwp.com/" /><meta
+      property="og:type"
+      content="website" /><meta
+      property="og:site_name"
+      content="SignoffWP" /><meta
+      property="og:title"
+      content="SignoffWP: content approval and site preview for WordPress" /><meta
+      property="og:description"
+      content="Edit a live WordPress page without changing it: hold the change in a version, preview it across the whole site, and publish once a reviewer approves." /><meta
+      property="og:locale"
+      content="en_US" /><meta
+      property="og:url"
+      content="https://signoffwp.com/" /><meta
+      property="og:image"
+      content="https://signoffwp.com/assets/og-image.png" /><meta
+      property="og:image:width"
+      content="1200" /><meta property="og:image:height" content="630" /><meta
+      property="og:image:alt"
+      content="SignoffWP" /><meta
+      name="twitter:card"
+      content="summary_large_image" /><meta
+      name="twitter:image"
+      content="https://signoffwp.com/assets/og-image.png" /><meta
+      name="twitter:title"
+      content="SignoffWP: content approval and site preview for WordPress" /><meta
+      name="twitter:description"
+      content="Edit a live WordPress page without changing it: hold the change in a version, preview it across the whole site, and publish once a reviewer approves." /><link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/brand/signoffwp-mark.svg" /><script
+      type="application/ld+json"
+    >
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://signoffwp.com/#org",
+            "name": "Assembly Limited",
+            "url": "https://signoffwp.com",
+            "logo": "https://signoffwp.com/assets/brand/signoffwp-mark.svg",
+            "email": "support@signoffwp.com"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://signoffwp.com/#site",
+            "url": "https://signoffwp.com/",
+            "name": "SignoffWP",
+            "inLanguage": ["en", "zh-Hans", "zh-Hant"],
+            "publisher": { "@id": "https://signoffwp.com/#org" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://signoffwp.com/#app",
+            "name": "SignoffWP",
+            "alternateName": "SignoffWP content approval plugin for WordPress",
+            "description": "Edit a live WordPress page without changing it: hold the change in a version, preview it across the whole site, and publish once a reviewer approves.",
+            "url": "https://signoffwp.com/",
+            "image": "https://signoffwp.com/assets/og-image.png",
+            "applicationCategory": "BusinessApplication",
+            "applicationSubCategory": "WordPress plugin",
+            "operatingSystem": "WordPress 6.5+",
+            "softwareRequirements": "PHP 8.1+",
+            "softwareVersion": "1.0.1",
+            "downloadUrl": "https://signoffwp.com/downloads/signoffwp.1.0.1.zip",
+            "license": "https://www.gnu.org/licenses/gpl-2.0.html",
+            "publisher": { "@id": "https://signoffwp.com/#org" },
+            "featureList": [
+              "Site preview of unsaved changes across the whole site",
+              "Versions held for review while the live site stays as it is",
+              "Approval, publishing now or on a schedule, revert and restore",
+              "Share links for reviewers without a login, and a Reviewer role",
+              "ACF fields and ACF Pro options pages, WPML, Yoast SEO, Elementor and WooCommerce (Pro)"
+            ],
+            "offers": {
+              "@type": "AggregateOffer",
+              "priceCurrency": "USD",
+              "lowPrice": 0,
+              "highPrice": 449,
+              "offerCount": 6
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://signoffwp.com/#faq",
+            "inLanguage": "en",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does anything change on my live site before approval?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. A held save writes to its version only. Visitors, search engines and page caches keep getting the live page until the version is published."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I have to use approvals?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. SignoffWP's setup asks how your team works: Preview only (Site preview, and versions to check before publishing), Review optional (Save for review beside the normal save), or Approval required, where every change needs approval except from the people you choose."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which editors does it work with?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The block editor and the classic editor. With Pro, ACF fields and ACF Pro options pages too."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can someone outside WordPress review a change?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Send a share link: it opens the version without a login, expires, can be revoked and is never cached."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What if the live page changes after a version is saved?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Publishing stops and marks the version as a conflict, naming what changed, and nothing is written. Saving the version again on top of the current live page settles it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the free plugin limited?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No trial and no locked features. The free plugin is the whole review workflow; Pro adds the integrations with other plugins."
+                }
+              }
+            ]
+          }
+        ]
+      }</script
+    ><script type="application/json" id="signoffwp-demo">
+      {
+        "ambient": [
+          { "lang": "en", "text": "Can we say twenty-five years, not twenty?" },
+          { "lang": "en", "text": "Approved. Publish on Monday at 9:00." },
+          {
+            "lang": "en",
+            "text": "The header phone number changes in this version too."
+          },
+          {
+            "lang": "en",
+            "text": "Checked it on the news page and the menu. Looks right."
+          },
+          {
+            "lang": "en",
+            "text": "Please hold the translation until legal has read it."
+          },
+          { "lang": "en", "text": "Sent the client a share link to review." },
+          {
+            "lang": "en",
+            "text": "Changes requested: the photo credit is missing."
+          },
+          {
+            "lang": "en",
+            "text": "Compared it with live side by side. Good to go."
+          }
+        ],
+        "versions": [
+          {
+            "code": "L",
+            "name": "Live site",
+            "title": "Twenty years<br />of quiet craft.",
+            "location": "LIVE SITE"
+          },
+          {
+            "code": "v1",
+            "name": "Version v1",
+            "title": "Twenty-five years<br />of quiet craft.",
+            "location": "v1 · DRAFT"
+          },
+          {
+            "code": "v2",
+            "name": "Version v2",
+            "title": "Twenty-five years<br />of careful craft.",
+            "location": "v2 · SUBMITTED"
+          },
+          {
+            "code": "v3",
+            "name": "Version v3",
+            "title": "Twenty-five years<br />of careful work.",
+            "location": "v3 · APPROVED"
+          }
+        ],
+        "states": [
+          {
+            "language": "DRAFT",
+            "title": "Saved by Mei",
+            "description": "4 changes, held in one version.<br />The live site has not changed.",
+            "price": "Waiting"
+          },
+          {
+            "language": "SUBMITTED",
+            "title": "Sent for review",
+            "description": "Grace and the Reviewers<br />get one e-mail.",
+            "price": "In review"
+          },
+          {
+            "language": "APPROVED",
+            "title": "Approved by Grace",
+            "description": "Scheduled for Monday, 09:00.<br />Still not live.",
+            "price": "Scheduled"
+          },
+          {
+            "language": "PUBLISHED",
+            "title": "Published",
+            "description": "All 4 changes went live together,<br />each in its own language.",
+            "price": "Live"
+          }
+        ]
+      }</script
+    ><script>
+      document.documentElement.classList.add("motion-booting");
+      window.setTimeout(
+        () => document.documentElement.classList.remove("motion-booting"),
+        2500,
+      );</script
+    ><script
+      type="module"
+      src="/_astro/Home.astro_astro_type_script_index_0_lang.2Rkbos6q.js"
+    ></script
+    ><link rel="stylesheet" href="/styles/design.css" /><link
+      rel="stylesheet"
+      href="/styles/home.css" /></head
+  ><body
+    ><header class="site-header"
+      ><a class="brand" href="/" aria-label="SignoffWP home"
+        ><img
+          src="/assets/brand/signoffwp-logo.svg"
+          alt="SignoffWP"
+          width="461"
+          height="88" /></a
+      ><nav aria-label="Primary navigation"
+        ><a href="#features">Features</a><a href="#comparison">Compare</a
+        ><a href="#pricing">Pricing</a><a href="#faq">FAQ</a
+        ><a class="lang-link" href="/zh-cn/" hreflang="zh-Hans" lang="zh-Hans"
+          >简体</a
+        ><a class="lang-link" href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant"
+          >繁體</a
+        ></nav
+      ><a class="start-free" href="/download/">Start Free</a></header
+    ><header class="sticky-header" aria-label="Sticky navigation"
+      ><a class="sticky-brand" href="/" aria-label="SignoffWP home"
+        ><img
+          src="/assets/brand/signoffwp-logo.svg"
+          alt="SignoffWP"
+          width="461"
+          height="88" /></a
+      ><nav aria-label="Primary navigation"
+        ><a href="#features">Features</a><a href="#comparison">Compare</a
+        ><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav
+      ><a class="sticky-start" href="/download/">Start Free</a></header
+    ><main id="top"
+      ><section class="hero" aria-labelledby="hero-title"
+        ><div class="ambient-copy ambient-copy-a" aria-hidden="true"></div
+        ><div class="ambient-copy ambient-copy-b" aria-hidden="true"></div
+        ><div class="ambient-copy ambient-copy-c" aria-hidden="true"></div
+        ><div class="hero-content"
+          ><p class="eyebrow">Content approval for WordPress</p
+          ><h1 id="hero-title">Every change,<br />signed off.</h1
+          ><p class="hero-copy"
+            >Edit a live page, save it to a version and preview it across the
+            whole site. A reviewer approves it, and only then does it go live,
+            with a record of who approved what and when.</p
+          ><ul class="proof-list" aria-label="Core benefits"
+            ><li
+              ><img src="/assets/icons/check.svg" alt="" />Live site untouched
+              until approved</li
+            ><li
+              ><img src="/assets/icons/check.svg" alt="" />Whole-site
+              preview</li
+            ><li
+              ><img src="/assets/icons/check.svg" alt="" />A full approval
+              history</li
+            ></ul
+          ><div class="hero-actions"
+            ><a class="pill pill-dark" href="#pricing"
+              ><span>Get started</span>
+              <img src="/assets/icons/arrow-cta.svg" alt="" /></a
+            ><a class="pill pill-light" href="#how-it-works"
+              ><span>How it works</span>
+              <img src="/assets/icons/arrow-down.svg" alt="" /></a></div
+          ><p class="micro-proof"
+            ><i></i>Free core plugin · Pro adds ACF, WPML, Yoast SEO, Elementor
+            and WooCommerce</p
+          ></div
+        ><div class="notice-bar"
+          ><p data-short="Every change, approved before it is live"
+            >Lifetime licences from $279<span>|</span>launch price for the first
+            100 customers</p
+          ><a href="#pricing"
+            >See pricing
+            <img src="/assets/icons/arrow-cta.svg" alt="" /></a></div></section
+      ><section
+        class="how-it-works"
+        id="how-it-works"
+        aria-labelledby="how-title"
+        ><p class="section-kicker">How it works</p
+        ><h2 id="how-title">Review on the site you already have.</h2
+        ><p class="section-intro"
+          >WordPress publishes the moment you press Update. SignoffWP puts a
+          review step in between: the change waits in a version, everyone who
+          needs to see it can, and the live site stays as it is until someone
+          approves.</p
+        ><div class="architecture-comparison"
+          ><article class="architecture-card old-way"
+            ><p class="architecture-label">Without SignoffWP</p
+            ><h3>Update means<br />live. Right now.</h3
+            ><div class="post-cloud" aria-hidden="true"
+              ><div class="post active"
+                ><b>About us</b><span>LIVE</span
+                ><small>Typo seen by every visitor...</small></div
+              ><div class="post faded-30"
+                ><b>About us (copy)</b><span>DRAFT</span
+                ><small>Made to show the client...</small></div
+              ><div class="post faded-50"
+                ><b>about-v2-final</b><span>DRAFT</span
+                ><small>Which one was approved?</small></div
+              ><div class="post faded-70"
+                ><b>staging.example.com</b><span>SYNC</span
+                ><small>Out of date since Tuesday</small></div
+              ><div class="post faded-60"
+                ><b>Re: Re: About page</b><span>MAIL</span
+                ><small>“Looks good, I think?”</small></div
+              ><div class="post faded-30"
+                ><b>Screenshot_0412.png</b><span>PNG</span
+                ><small>Approved from a screenshot</small></div
+              ></div
+            ><p class="architecture-foot"
+              >Copies, screenshots and email threads. No record of who approved
+              what.</p
+            ></article
+          ><article class="architecture-card signoffwp-way"
+            ><p class="architecture-label">The SignoffWP way</p
+            ><h3>One page. One sign-off.</h3
+            ><div class="canonical-post"
+              ><span class="frame-line frame-top"></span
+              ><span class="frame-line frame-right"></span
+              ><span class="frame-line frame-bottom"></span
+              ><span class="frame-line frame-left"></span
+              ><img
+                src="/assets/brand/signoffwp-logo.svg"
+                alt="SignoffWP"
+              /><strong>about-us</strong
+              ><span class="language-count"
+                >v<b data-language-count>3</b> approved</span
+              ></div
+            ><p class="architecture-foot"
+              >The live page stays put. Every version and every approval, on
+              record.</p
+            ></article
+          ></div
+        ></section
+      ><section class="features" id="features" aria-labelledby="features-title"
+        ><div class="feature-stage"
+          ><p class="section-kicker" id="features-title">What SignoffWP does</p
+          ><div class="feature-stack"
+            ><article class="feature-card migration-card"
+              ><h2>Change it.<br />Ship it <em>signed off.</em></h2
+              ><div class="feature-lede"
+                ><strong>Save for review, not Update.</strong
+                ><p
+                  >On a published page the editor gets a Save for review button.
+                  The change is held aside, named and dated, while visitors keep
+                  seeing the live page.</p
+                ></div
+              ><div class="migration-steps"
+                ><div
+                  ><b>01</b><h3>Edit</h3
+                  ><p
+                    >Change any published page in the editor you already use,
+                    block or classic.</p
+                  ></div
+                ><div
+                  ><b>02</b><h3>Hold</h3
+                  ><p
+                    >The change goes into a named version, such as
+                    About-2026-11-27-v1. Nothing on the live site moves.</p
+                  ></div
+                ><div
+                  ><b>03</b><h3>Approve</h3
+                  ><p
+                    >A reviewer compares it with live and approves. Publish now,
+                    or on a schedule.</p
+                  ></div
+                ><a class="pill pill-white" href="/download/"
+                  >Get started free
+                  <img src="/assets/icons/arrow-cta.svg" alt="" /></a></div
+              ><div
+                class="terminal"
+                aria-label="A version's history: saved, submitted, approved and published"
+                ><div class="terminal-head"
+                  ><span><i></i><i></i><i></i></span><b>History</b></div
+                ><div class="terminal-body" aria-hidden="true"
+                  ><p
+                    ><strong
+                      data-terminal-line="~ About us · version v1"
+                    ></strong></p
+                  ><p
+                    ><span
+                      data-terminal-line="✓ Saved by Mei (Editor), 10:42"
+                    ></span></p
+                  ><p
+                    ><span
+                      data-terminal-line="✓ Submitted for review"
+                    ></span></p
+                  ><p
+                    ><span
+                      data-terminal-line="✓ Approved by Grace (Reviewer)"
+                    ></span></p
+                  ><p class="terminal-accent"
+                    ><span
+                      data-terminal-line="Published 09:00. Every step on record."
+                    ></span></p
+                  ><p class="terminal-accent terminal-prompt-final"
+                    >~ <i class="cursor"></i></p></div></div></article
+            ><article class="feature-card editor-card"
+              ><h2>See it on every page,<br />before anyone else.</h2
+              ><div class="feature-lede"
+                ><strong>Site preview.</strong
+                ><p
+                  >Preview a change across the whole site, not one post on its
+                  own: menus, listings, headers and related posts all show it,
+                  while visitors still see live.</p
+                ></div
+              ><div class="editor-points"
+                ><strong>Browse the site<br />with your change.</strong
+                ><ul
+                  ><li
+                    >Follow links from page to page; the change comes with
+                    you</li
+                  ><li
+                    >Compare live and the version side by side, scrolling
+                    together</li
+                  ><li
+                    >Switch versions, or go back to the live site, from the
+                    bar</li
+                  ><li>Hide the bar when it covers the page</li></ul
+                ></div
+              ><div
+                class="editor-demo"
+                aria-label="Site preview demo: switch between the live site and its versions"
+                ><div class="editor-demo-bar"
+                  ><span class="editor-dots"><i></i><i></i><i></i></span
+                  ><span>example.com / about-us</span
+                  ><b><i></i> PREVIEW</b></div
+                ><div class="editor-demo-workspace"
+                  ><aside class="editor-rail" aria-hidden="true"
+                    ><b>W</b><i></i><i></i><i></i><i></i></aside
+                  ><div class="editor-canvas"
+                    ><small>PAGE / ABOUT US</small
+                    ><h3 data-editor-title>Twenty years<br />of quiet craft.</h3
+                    ><span class="editor-line editor-line-long"></span
+                    ><span class="editor-line editor-line-mid"></span
+                    ><span class="editor-line editor-line-short"></span
+                    ><div class="editor-art"
+                      ><span data-editor-location>LIVE SITE</span
+                      ><i class="editor-sun"></i
+                      ><i class="editor-hill editor-hill-left"></i
+                      ><i class="editor-hill editor-hill-right"></i></div></div
+                  ><aside class="editor-languages"
+                    ><header><strong>Version</strong><em>SIGNOFFWP</em></header
+                    ><div class="editor-current"
+                      ><span data-editor-code>L</span
+                      ><b data-editor-name>Live site</b><i>⌄</i></div
+                    ><div
+                      class="editor-language-list"
+                      role="group"
+                      aria-label="Preview version"
+                      ><button
+                        type="button"
+                        data-editor-language="0"
+                        aria-pressed="true"
+                        ><span>L</span>Live site</button
+                      ><button
+                        type="button"
+                        data-editor-language="1"
+                        aria-pressed="false"
+                        ><span>v1</span>Draft</button
+                      ><button
+                        type="button"
+                        data-editor-language="2"
+                        aria-pressed="false"
+                        ><span>v2</span>Submitted</button
+                      ><button
+                        type="button"
+                        data-editor-language="3"
+                        aria-pressed="false"
+                        ><span>v3</span>Approved</button
+                      ></div
+                    ><button class="editor-copy-button" type="button"
+                      >Compare with live <span>→</span></button
+                    ></aside
+                  ></div
+                ></div
+              ></article
+            ><article class="feature-card seo-card changeset-card"
+              ><i class="changeset-mark" aria-hidden="true"></i
+              ><h2>One version.<br />Many pages.</h2
+              ><div class="feature-lede"
+                ><strong>Change several things, sign off once.</strong
+                ><p
+                  >A version can hold a page, its translation, a new post and
+                  the site&#39;s header settings. They are reviewed together,
+                  published together and, if needed, reverted together.</p
+                ></div
+              ><div class="seo-routes"
+                ><p><span>/about-us/</span><b>Page</b></p
+                ><p
+                  ><span>/zh-hant/about-us/</span
+                  ><b>WPML translation · Pro</b></p
+                ><p><span>/news/new-showroom/</span><b>New post</b></p
+                ><p><span>Header settings</span><b>ACF options page · Pro</b></p
+                ><p
+                  ><span>showroom.jpg</span
+                  ><b>Upload, private until published</b></p
+                ></div
+              ></article
+            ><article class="feature-card commerce-card"
+              ><h2>Fluent in the plugins<br />you already run.</h2
+              ><div class="feature-lede"
+                ><strong>ACF, WPML and Yoast SEO, understood.</strong
+                ><p
+                  >SignoffWP Pro holds ACF fields and ACF Pro options pages in a
+                  version, publishes each translation in its own WPML language,
+                  shows the version&#39;s Yoast SEO tags in preview, and holds
+                  Elementor pages and WooCommerce products with their
+                  variations.</p
+                ></div
+              ><div class="commerce-copy"
+                ><ul class="integration-names"
+                  ><li>ACF Pro</li
+                  ><li>WPML</li
+                  ><li>Yoast SEO</li
+                  ><li>Elementor</li
+                  ><li>WooCommerce</li></ul
+                ><p
+                  >One licence covers every integration. Never sold per
+                  add-on.</p
+                ></div
+              ><div class="product-card review-card"
+                ><div class="review-head"
+                  ><span>Reviews</span><b>About-2026-11-27-v1</b></div
+                ><ul class="review-items"
+                  ><li><span>Hero text</span><em>ACF field</em></li
+                  ><li><span>Header phone</span><em>Options page</em></li
+                  ><li
+                    ><span>About us (Chinese)</span
+                    ><em>WPML translation</em></li
+                  ><li><span>SEO title</span><em>Yoast SEO</em></li></ul
+                ><div class="product-card-copy" aria-live="polite"
+                  ><span class="product-language" data-product-language
+                    >DRAFT</span
+                  ><h3 data-product-title>Saved by Mei</h3
+                  ><p data-product-description
+                    >4 changes, held in one version.<br />The live site has not
+                    changed.</p
+                  ><strong data-product-price>Waiting</strong></div
+                ></div
+              ></article
+            ></div
+          ></div
+        ><div class="supporting-features"
+          ><article
+            ><img src="/assets/icons/icon-search.svg" alt="" /><h3
+              >Compare side by side</h3
+            ><p
+              >The version and the live site in two frames, with links and
+              scrolling kept in step.</p
+            ></article
+          ><article
+            ><img src="/assets/icons/icon-update.svg" alt="" /><h3
+              >Publish on a schedule</h3
+            ><p
+              >An approver picks the time and WordPress&#39;s scheduled tasks
+              publish it. A late run is flagged on the Reviews screen.</p
+            ></article
+          ><article
+            ><img src="/assets/icons/icon-code.svg" alt="" /><h3
+              >Revert or restore</h3
+            ><p
+              >Undo a published version, or bring pages back to how they looked
+              after any earlier one. Both go through a new version, and nothing
+              is written if the page has changed since.</p
+            ></article
+          ><article
+            ><img src="/assets/icons/icon-lock.svg" alt="" /><h3
+              >Share without a login</h3
+            ><p
+              >Send a client a private link to the version. It expires, you can
+              revoke it, and it is never cached.</p
+            ></article
+          ><article
+            ><img src="/assets/icons/icon-theme.svg" alt="" /><h3
+              >A Reviewer role</h3
+            ><p
+              >Reviewers approve, ask for changes or reject, without being able
+              to edit content.</p
+            ></article
+          ><article
+            ><img src="/assets/icons/icon-acf.svg" alt="" /><h3
+              >A history you can trust</h3
+            ><p
+              >Every save, submit, approval and publish is recorded, each entry
+              chained to the last, so an edit made outside SignoffWP shows.</p
+            ></article
+          ><div class="make-sense"
+            ><img src="/assets/icons/make-sense.svg" alt="" /><span
+              >Nothing goes<br />live <em>unsigned.</em></span
+            ></div
+          ></div
+        ><div class="notice-bar feature-notice"
+          ><p data-short="Every change, approved before it is live"
+            >Lifetime licences from $279<span>|</span>launch price for the first
+            100 customers</p
+          ><a href="#pricing"
+            >See pricing
+            <img src="/assets/icons/arrow-cta.svg" alt="" /></a></div></section
+      ><section
+        class="comparison-section"
+        id="comparison"
+        aria-labelledby="comparison-title"
+        ><p class="section-kicker">Compare</p
+        ><h2 id="comparison-title"
+          >Why not WordPress alone, or a staging site?</h2
+        ><p class="section-intro"
+          >Plain WordPress publishes the moment you press Update. A staging site
+          keeps live safe, but it has to be kept in sync. SignoffWP gives you
+          the review step on the site you already have.</p
+        ><div class="comparison-table-wrap"
+          ><table
+            ><thead
+              ><tr
+                ><th></th
+                ><th
+                  ><img
+                    src="/assets/brand/signoffwp-logo.svg"
+                    alt="SignoffWP" /></th
+                ><th>WordPress alone</th><th>A staging site</th></tr
+              ></thead
+            ><tbody
+              ><tr
+                ><th>Change a published page without changing live</th
+                ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                ><td><img src="/assets/icons/status-no.svg" alt="No" /></td
+                ><td
+                  ><img src="/assets/icons/status-yes.svg" alt="Yes" /></td></tr
+              ><tr
+                ><th>Preview the change across the whole site</th
+                ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                ><td>One page only</td
+                ><td
+                  ><img src="/assets/icons/status-yes.svg" alt="Yes" /></td></tr
+              ><tr
+                ><th
+                  >Hold site settings (ACF options pages) for review, with
+                  Pro</th
+                ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                ><td><img src="/assets/icons/status-no.svg" alt="No" /></td
+                ><td
+                  ><img src="/assets/icons/status-yes.svg" alt="Yes" /></td></tr
+              ><tr
+                ><th>A named reviewer, approval and a history</th
+                ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                ><td><img src="/assets/icons/status-no.svg" alt="No" /></td
+                ><td><img src="/assets/icons/status-no.svg" alt="No" /></td></tr
+              ><tr
+                ><th>Review on the real site, nothing to sync back</th
+                ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                ><td><img src="/assets/icons/status-no.svg" alt="No" /></td></tr
+              ><tr
+                ><th>Schedule a change to a published page</th
+                ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                ><td>New posts only</td><td>Manual push</td></tr
+              ><tr
+                ><th>Undo a published change in one step</th
+                ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                ><td>One post&#39;s revisions</td><td>From a backup</td></tr
+              ></tbody
+            ></table
+          ></div
+        ></section
+      ><section class="pricing" id="pricing" aria-labelledby="pricing-title"
+        ><p class="section-kicker">Pricing</p
+        ><h2 id="pricing-title"
+          >Free to start. Every integration in one licence.</h2
+        ><p class="section-intro"
+          >The core plugin is free: Site preview, versions, approvals,
+          scheduling and revert. Pro adds the integrations for the plugins your
+          sites run on, and every paid plan includes all of them.</p
+        ><div class="price-grid price-grid--4"
+          ><article class="price-card"
+            ><h3>Free</h3><p class="price">$0</p
+            ><p>The whole review workflow.</p
+            ><ul
+              ><li>Site preview of unsaved changes</li
+              ><li>Versions held for review</li
+              ><li>Approval, scheduling and revert</li
+              ><li>Share links and the Reviewer role</li></ul
+            ><a href="/download/">Download free</a></article
+          ><article class="price-card"
+            ><h3>Single</h3><p class="price">$69 <small>/ year</small></p
+            ><p>For one live site.</p
+            ><ul
+              ><li><strong>Everything in Free</strong></li
+              ><li>ACF fields and ACF Pro options pages</li
+              ><li>WPML: each language published in place</li
+              ><li>Yoast SEO in preview</li
+              ><li>Elementor pages and WooCommerce products</li
+              ><li>Signed automatic updates</li></ul
+            ><a href="/checkout-preview/?plan=single">Buy Single</a></article
+          ><article class="price-card featured"
+            ><div class="popular">Most Popular</div><h3>Business</h3
+            ><p class="price">$149 <small>/ year</small></p
+            ><p>For a studio&#39;s client sites.</p
+            ><ul
+              ><li><strong>Everything in Single</strong></li
+              ><li>5 live sites</li
+              ><li>Staging copies free</li></ul
+            ><a
+              class="pill business-cta"
+              href="/checkout-preview/?plan=business"
+              >Buy Business
+              <img src="/assets/icons/arrow-cta.svg" alt="" /></a></article
+          ><article class="price-card"
+            ><h3>Agency</h3><p class="price">$279 <small>/ year</small></p
+            ><p>For agencies.</p
+            ><ul
+              ><li><strong>Everything in Single</strong></li
+              ><li>Unlimited live sites</li
+              ><li>Staging copies free</li></ul
+            ><a href="/checkout-preview/?plan=agency">Buy Agency</a></article
+          ></div
+        ><details class="plan-compare"
+          ><summary
+            ><span class="pc-label pc-closed">Compare all plans</span
+            ><span class="pc-label pc-open">Hide the comparison</span
+            ><svg
+              class="pc-chevron"
+              viewBox="0 0 20 20"
+              width="14"
+              height="14"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 7.5 10 12.5 15 7.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path></svg></summary
+          ><div class="pc-scroll"
+            ><table class="pc-table"
+              ><thead
+                ><tr
+                  ><th scope="col"><span class="sr-only">Feature</span></th
+                  ><th scope="col">Free</th><th scope="col">Single</th
+                  ><th scope="col">Business</th><th scope="col">Agency</th></tr
+                ><tr class="pc-price-row"
+                  ><th scope="row">Price</th><td>$0</td
+                  ><td>$69<small>/yr</small></td
+                  ><td>$149<small>/yr</small></td
+                  ><td>$279<small>/yr</small></td></tr
+                ><tr class="pc-sites-row"
+                  ><th scope="row">Sites</th><td>Any</td><td>1</td><td>5</td
+                  ><td>Unlimited</td></tr
+                ></thead
+              ><tbody
+                ><tr
+                  ><th scope="row">Site preview</th
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td
+                    ><img
+                      src="/assets/icons/status-yes.svg"
+                      alt="Yes" /></td></tr
+                ><tr
+                  ><th scope="row">Versions, review and approval</th
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td
+                    ><img
+                      src="/assets/icons/status-yes.svg"
+                      alt="Yes" /></td></tr
+                ><tr
+                  ><th scope="row">Scheduling and revert</th
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td
+                    ><img
+                      src="/assets/icons/status-yes.svg"
+                      alt="Yes" /></td></tr
+                ><tr
+                  ><th scope="row">Share links</th
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td
+                    ><img
+                      src="/assets/icons/status-yes.svg"
+                      alt="Yes" /></td></tr
+                ><tr
+                  ><th scope="row">ACF fields and options pages</th
+                  ><td class="pc-no"
+                    ><img src="/assets/icons/status-no.svg" alt="No" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td
+                    ><img
+                      src="/assets/icons/status-yes.svg"
+                      alt="Yes" /></td></tr
+                ><tr
+                  ><th scope="row">WPML languages</th
+                  ><td class="pc-no"
+                    ><img src="/assets/icons/status-no.svg" alt="No" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td
+                    ><img
+                      src="/assets/icons/status-yes.svg"
+                      alt="Yes" /></td></tr
+                ><tr
+                  ><th scope="row">Yoast SEO in preview</th
+                  ><td class="pc-no"
+                    ><img src="/assets/icons/status-no.svg" alt="No" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td
+                    ><img
+                      src="/assets/icons/status-yes.svg"
+                      alt="Yes" /></td></tr
+                ><tr
+                  ><th scope="row">Updates</th><td><span>Zip download</span></td
+                  ><td><span>Signed</span></td
+                  ><td><span>Signed</span></td
+                  ><td><span>Signed</span></td></tr
+                ></tbody
+              ></table
+            ></div
+          ><p class="pc-note"
+            >Only live, public sites count toward your plan. Prices in USD.</p
+          ></details
+        ><div class="founder"
+          ><div class="founder-copy"
+            ><span class="founder-badge">Launch price</span
+            ><h3>Lifetime licences</h3
+            ><p
+              >Pay once and keep Pro and its updates for as long as SignoffWP is
+              sold. The first 100 lifetime licences are at the launch price.</p
+            ></div
+          ><div class="founder-right"
+            ><div class="founder-offer"
+              ><div class="founder-figures"
+                ><span class="founder-sites">1 site</span
+                ><span class="founder-price"
+                  >$279 <small>once</small><s class="founder-was">$429</s></span
+                ></div
+              ><a
+                class="pill founder-cta"
+                href="/checkout-preview/?plan=lifetime_single"
+                aria-label="Buy lifetime, 1 site"
+                >Buy lifetime
+                <img src="/assets/icons/arrow-cta.svg" alt="" /></a></div
+            ><div class="founder-offer"
+              ><div class="founder-figures"
+                ><span class="founder-sites">5 sites</span
+                ><span class="founder-price"
+                  >$449 <small>once</small><s class="founder-was">$679</s></span
+                ></div
+              ><a
+                class="pill founder-cta"
+                href="/checkout-preview/?plan=lifetime"
+                aria-label="Buy lifetime, 5 sites"
+                >Buy lifetime
+                <img src="/assets/icons/arrow-cta.svg" alt="" /></a></div
+            ><span class="founder-seats"
+              >Launch price for the first 100 customers: 100 left</span
+            ></div
+          ></div
+        ><p class="pricing-staging"
+          >Only live, public sites count toward your plan. Local copies and
+          copies on staging addresses are free and unlimited, and each licence
+          has 3 more slots for staging copies on ordinary addresses.</p
+        ><div class="pricing-trust"
+          ><span>Checkout opens at launch</span><i></i
+          ><span>Every integration in every plan</span><i></i
+          ><span>Staging copies free</span><i></i
+          ><span>Built by Assembly, Hong Kong</span></div
+        ></section
+      ><section class="faq" id="faq" aria-labelledby="faq-title"
+        ><p class="section-kicker">FAQ</p><h2 id="faq-title">Questions</h2
+        ><p class="section-intro"
+          >Something else?
+          <a href="mailto:support@signoffwp.com">Email us</a>.</p
+        ><div class="faq-list"
+          ><details class="faq-item"
+            ><summary
+              >Does anything change on my live site before approval?</summary
+            ><p
+              >No. A held save writes to its version only. Visitors, search
+              engines and page caches keep getting the live page until the
+              version is published.</p
+            ></details
+          ><details class="faq-item"
+            ><summary>Do I have to use approvals?</summary
+            ><p
+              >No. SignoffWP&#39;s setup asks how your team works: Preview only
+              (Site preview, and versions to check before publishing), Review
+              optional (Save for review beside the normal save), or Approval
+              required, where every change needs approval except from the people
+              you choose.</p
+            ></details
+          ><details class="faq-item"
+            ><summary>Which editors does it work with?</summary
+            ><p
+              >The block editor and the classic editor. With Pro, ACF fields and
+              ACF Pro options pages too.</p
+            ></details
+          ><details class="faq-item"
+            ><summary>Can someone outside WordPress review a change?</summary
+            ><p
+              >Yes. Send a share link: it opens the version without a login,
+              expires, can be revoked and is never cached.</p
+            ></details
+          ><details class="faq-item"
+            ><summary
+              >What if the live page changes after a version is saved?</summary
+            ><p
+              >Publishing stops and marks the version as a conflict, naming what
+              changed, and nothing is written. Saving the version again on top
+              of the current live page settles it.</p
+            ></details
+          ><details class="faq-item"
+            ><summary>Is the free plugin limited?</summary
+            ><p
+              >No trial and no locked features. The free plugin is the whole
+              review workflow; Pro adds the integrations with other plugins.</p
+            ></details
+          ></div
+        ></section
+      ></main
+    ><footer id="footer"
+      ><img
+        src="/assets/brand/signoffwp-logo.svg"
+        alt="SignoffWP"
+        width="461"
+        height="88"
+      /><nav
+        aria-label="Footer navigation"
+        style="grid-template-rows: repeat(5, auto)"
+        ><a href="https://docs.signoffwp.com" rel="noopener">Documentation</a
+        ><a href="#faq">FAQ</a><a href="#pricing">Pricing</a
+        ><a href="mailto:support@signoffwp.com">Contact</a
+        ><a href="https://localewp.com" rel="noopener">LocaleWP</a
+        ><a class="foot-legal" href="/privacy/">Privacy</a
+        ><a class="foot-legal" href="/terms/">Terms</a
+        ><a class="foot-legal" href="/refund/">Refund</a></nav
+      ><p
+        ><span class="foot-langs" aria-label="Languages"
+          ><a href="/" hreflang="en" lang="en" aria-current="page">English</a> ·
+          <a href="/zh-cn/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> ·
+          <a href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></span
+        ><br />© 2026 SignoffWP. Nothing goes live unsigned.</p
+      ></footer
+    >
+  </body></html
+>

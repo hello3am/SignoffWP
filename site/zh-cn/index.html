@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="zh-Hans"
+  ><head
+    ><meta charset="UTF-8" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" /><meta
+      name="description"
+      content="SignoffWP 为 WordPress 加入审核步骤：直接修改线上页面，保存为一个版本，在整个网站上预览，审核者批准后才发布，并保留完整的审批记录。" /><meta
+      name="robots"
+      content="noindex, nofollow" /><title
+      >SignoffWP：WordPress 内容审批与全站预览插件</title
+    ><link rel="canonical" href="https://signoffwp.com/zh-cn/" /><link
+      rel="alternate"
+      hreflang="en"
+      href="https://signoffwp.com/" /><link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://signoffwp.com/zh-cn/" /><link
+      rel="alternate"
+      hreflang="zh-Hant"
+      href="https://signoffwp.com/zh-tw/" /><link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://signoffwp.com/" /><meta
+      property="og:type"
+      content="website" /><meta
+      property="og:site_name"
+      content="SignoffWP" /><meta
+      property="og:title"
+      content="SignoffWP：WordPress 内容审批与全站预览插件" /><meta
+      property="og:description"
+      content="SignoffWP 为 WordPress 加入审核步骤：直接修改线上页面，保存为一个版本，在整个网站上预览，审核者批准后才发布，并保留完整的审批记录。" /><meta
+      property="og:locale"
+      content="zh_CN" /><meta
+      property="og:url"
+      content="https://signoffwp.com/zh-cn/" /><meta
+      property="og:image"
+      content="https://signoffwp.com/assets/og-image.png" /><meta
+      property="og:image:width"
+      content="1200" /><meta property="og:image:height" content="630" /><meta
+      property="og:image:alt"
+      content="SignoffWP" /><meta
+      name="twitter:card"
+      content="summary_large_image" /><meta
+      name="twitter:image"
+      content="https://signoffwp.com/assets/og-image.png" /><meta
+      name="twitter:title"
+      content="SignoffWP：WordPress 内容审批与全站预览插件" /><meta
+      name="twitter:description"
+      content="SignoffWP 为 WordPress 加入审核步骤：直接修改线上页面，保存为一个版本，在整个网站上预览，审核者批准后才发布，并保留完整的审批记录。" /><link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/brand/signoffwp-mark.svg" /><script
+      type="application/ld+json"
+    >
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://signoffwp.com/#org",
+            "name": "Assembly Limited",
+            "url": "https://signoffwp.com",
+            "logo": "https://signoffwp.com/assets/brand/signoffwp-mark.svg",
+            "email": "support@signoffwp.com"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://signoffwp.com/#site",
+            "url": "https://signoffwp.com/",
+            "name": "SignoffWP",
+            "inLanguage": ["en", "zh-Hans", "zh-Hant"],
+            "publisher": { "@id": "https://signoffwp.com/#org" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://signoffwp.com/#app",
+            "name": "SignoffWP",
+            "alternateName": "SignoffWP content approval plugin for WordPress",
+            "description": "SignoffWP 为 WordPress 加入审核步骤：直接修改线上页面，保存为一个版本，在整个网站上预览，审核者批准后才发布，并保留完整的审批记录。",
+            "url": "https://signoffwp.com/",
+            "image": "https://signoffwp.com/assets/og-image.png",
+            "applicationCategory": "BusinessApplication",
+            "applicationSubCategory": "WordPress plugin",
+            "operatingSystem": "WordPress 6.5+",
+            "softwareRequirements": "PHP 8.1+",
+            "softwareVersion": "1.0.1",
+            "downloadUrl": "https://signoffwp.com/downloads/signoffwp.1.0.1.zip",
+            "license": "https://www.gnu.org/licenses/gpl-2.0.html",
+            "publisher": { "@id": "https://signoffwp.com/#org" },
+            "featureList": [
+              "Site preview of unsaved changes across the whole site",
+              "Versions held for review while the live site stays as it is",
+              "Approval, publishing now or on a schedule, revert and restore",
+              "Share links for reviewers without a login, and a Reviewer role",
+              "ACF fields and ACF Pro options pages, WPML, Yoast SEO, Elementor and WooCommerce (Pro)"
+            ],
+            "offers": {
+              "@type": "AggregateOffer",
+              "priceCurrency": "USD",
+              "lowPrice": 0,
+              "highPrice": 449,
+              "offerCount": 6
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://signoffwp.com/zh-cn/#faq",
+            "inLanguage": "zh-Hans",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "批准之前，线上网站会有任何改动吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不会。保存待审只会写入它的版本。在版本发布之前，访客、搜索引擎和页面缓存拿到的都是线上页面。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "一定要使用审批吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不一定。SignoffWP 的设置向导会问你的团队如何工作：仅预览（全站预览，以及发布前可检查的版本）、可选审核（在一般保存旁多一个“保存待审”），或必须批准：除了你指定的人，每个改动都需要批准。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "支持哪些编辑器？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "区块编辑器和经典编辑器。使用 Pro 时，也支持 ACF 字段和 ACF Pro 选项页。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "WordPress 以外的人可以审核改动吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "可以。发送分享链接：无需登录就能打开版本，链接会过期、可以撤销，而且永不缓存。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "保存版本之后，线上页面又被修改了怎么办？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "发布会停止，并把版本标记为冲突，指出哪里改了，不写入任何内容。在当前线上页面的基础上重新保存版本即可解决。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "免费插件有限制吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "没有试用期，也没有锁定的功能。免费插件就是完整的审核流程；Pro 增加与其他插件的集成。"
+                }
+              }
+            ]
+          }
+        ]
+      }</script
+    ><script type="application/json" id="signoffwp-demo">
+      {
+        "ambient": [
+          { "lang": "zh-Hans", "text": "可以写二十五年，而不是二十年吗？" },
+          { "lang": "zh-Hans", "text": "已批准。周一 9:00 发布。" },
+          { "lang": "zh-Hans", "text": "这个版本也改了页头的电话号码。" },
+          { "lang": "zh-Hans", "text": "在新闻页和菜单上都看过了，没问题。" },
+          { "lang": "zh-Hans", "text": "翻译版本请先等法务看过。" },
+          { "lang": "zh-Hans", "text": "已把分享链接发给客户审核。" },
+          { "lang": "zh-Hans", "text": "要求修改：缺少图片版权说明。" },
+          { "lang": "zh-Hans", "text": "与线上版本并排对比过，可以发布。" }
+        ],
+        "versions": [
+          {
+            "code": "线",
+            "name": "线上网站",
+            "title": "二十年，<br />静心匠造。",
+            "location": "线上网站"
+          },
+          {
+            "code": "v1",
+            "name": "版本 v1",
+            "title": "二十五年，<br />静心匠造。",
+            "location": "v1 · 草稿"
+          },
+          {
+            "code": "v2",
+            "name": "版本 v2",
+            "title": "二十五年，<br />用心匠造。",
+            "location": "v2 · 已提交"
+          },
+          {
+            "code": "v3",
+            "name": "版本 v3",
+            "title": "二十五年，<br />用心之作。",
+            "location": "v3 · 已批准"
+          }
+        ],
+        "states": [
+          {
+            "language": "草稿",
+            "title": "由 Mei 保存",
+            "description": "4 处改动，保存在同一个版本中。<br />线上网站没有变化。",
+            "price": "等待中"
+          },
+          {
+            "language": "已提交",
+            "title": "已提交审核",
+            "description": "Grace 和审核者<br />会收到一封邮件。",
+            "price": "审核中"
+          },
+          {
+            "language": "已批准",
+            "title": "由 Grace 批准",
+            "description": "已排定周一 09:00 发布。<br />仍未上线。",
+            "price": "已排程"
+          },
+          {
+            "language": "已发布",
+            "title": "已发布",
+            "description": "4 处改动一起上线，<br />各自以自己的语言发布。",
+            "price": "已上线"
+          }
+        ]
+      }</script
+    ><script>
+      document.documentElement.classList.add("motion-booting");
+      window.setTimeout(
+        () => document.documentElement.classList.remove("motion-booting"),
+        2500,
+      );</script
+    ><script
+      type="module"
+      src="/_astro/Home.astro_astro_type_script_index_0_lang.2Rkbos6q.js"
+    ></script
+    ><link rel="stylesheet" href="/styles/design.css" /><link
+      rel="stylesheet"
+      href="/styles/home.css" /></head
+  ><body
+    ><header class="site-header"
+      ><a class="brand" href="/zh-cn/" aria-label="SignoffWP 首页"
+        ><img
+          src="/assets/brand/signoffwp-logo.svg"
+          alt="SignoffWP"
+          width="461"
+          height="88" /></a
+      ><nav aria-label="Primary navigation"
+        ><a href="#features">功能</a><a href="#comparison">比较</a
+        ><a href="#pricing">价格</a><a href="#faq">常见问题</a
+        ><a class="lang-link" href="/" hreflang="en" lang="en">EN</a
+        ><a class="lang-link" href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant"
+          >繁體</a
+        ></nav
+      ><a class="start-free" href="/download/">免费开始</a></header
+    ><header class="sticky-header" aria-label="Sticky navigation"
+      ><a class="sticky-brand" href="/zh-cn/" aria-label="SignoffWP 首页"
+        ><img
+          src="/assets/brand/signoffwp-logo.svg"
+          alt="SignoffWP"
+          width="461"
+          height="88" /></a
+      ><nav aria-label="Primary navigation"
+        ><a href="#features">功能</a><a href="#comparison">比较</a
+        ><a href="#pricing">价格</a><a href="#faq">常见问题</a></nav
+      ><a class="sticky-start" href="/download/">免费开始</a></header
+    ><main id="top"
+      ><section class="hero" aria-labelledby="hero-title"
+        ><div class="ambient-copy ambient-copy-a" aria-hidden="true"></div
+        ><div class="ambient-copy ambient-copy-b" aria-hidden="true"></div
+        ><div class="ambient-copy ambient-copy-c" aria-hidden="true"></div
+        ><div class="hero-content"
+          ><p class="eyebrow">WordPress 内容审批</p
+          ><h1 id="hero-title">每一处改动，<br />都经过批准。</h1
+          ><p class="hero-copy"
+            >直接修改线上页面，保存为一个版本，并在整个网站上预览。审核者批准后才会上线，谁在何时批准了什么，全部有记录。</p
+          ><ul class="proof-list" aria-label="主要优点"
+            ><li
+              ><img
+                src="/assets/icons/check.svg"
+                alt=""
+              />批准前线上网站不受影响</li
+            ><li><img src="/assets/icons/check.svg" alt="" />全站预览</li
+            ><li
+              ><img src="/assets/icons/check.svg" alt="" />完整的审批记录</li
+            ></ul
+          ><div class="hero-actions"
+            ><a class="pill pill-dark" href="#pricing"
+              ><span>立即开始</span>
+              <img src="/assets/icons/arrow-cta.svg" alt="" /></a
+            ><a class="pill pill-light" href="#how-it-works"
+              ><span>运作方式</span>
+              <img src="/assets/icons/arrow-down.svg" alt="" /></a></div
+          ><p class="micro-proof"
+            ><i></i>核心插件免费 · Pro 支持 ACF、WPML、Yoast SEO、Elementor 和
+            WooCommerce</p
+          ></div
+        ><div class="notice-bar"
+          ><p data-short="每一处改动，上线前都经过批准"
+            >终身授权 $279 起<span>|</span>前 100 位客户享首发价</p
+          ><a href="#pricing"
+            >查看价格
+            <img src="/assets/icons/arrow-cta.svg" alt="" /></a></div></section
+      ><section
+        class="how-it-works"
+        id="how-it-works"
+        aria-labelledby="how-title"
+        ><p class="section-kicker">运作方式</p
+        ><h2 id="how-title">就在现有网站上审核。</h2
+        ><p class="section-intro"
+          >在 WordPress 里，按下“更新”就立即上线。SignoffWP
+          在中间加入审核步骤：改动先保存在一个版本里，需要看的人都能看到；在有人批准之前，线上网站保持不变。</p
+        ><div class="architecture-comparison"
+          ><article class="architecture-card old-way"
+            ><p class="architecture-label">没有 SignoffWP 时</p
+            ><h3>一按更新，<br />马上上线。</h3
+            ><div class="post-cloud" aria-hidden="true"
+              ><div class="post active"
+                ><b>关于我们</b><span>线上</span
+                ><small>每位访客都看到了错字……</small></div
+              ><div class="post faded-30"
+                ><b>关于我们（副本）</b><span>草稿</span
+                ><small>为了给客户看而复制……</small></div
+              ><div class="post faded-50"
+                ><b>about-v2-final</b><span>草稿</span
+                ><small>到底批准的是哪一版？</small></div
+              ><div class="post faded-70"
+                ><b>staging.example.com</b><span>同步</span
+                ><small>从周二起就没更新</small></div
+              ><div class="post faded-60"
+                ><b>回复：回复：关于页</b><span>邮件</span
+                ><small>“应该没问题吧？”</small></div
+              ><div class="post faded-30"
+                ><b>截图_0412.png</b><span>图片</span
+                ><small>看着截图就批准了</small></div
+              ></div
+            ><p class="architecture-foot"
+              >副本、截图和邮件往来。没有人知道是谁批准了什么。</p
+            ></article
+          ><article class="architecture-card signoffwp-way"
+            ><p class="architecture-label">SignoffWP 的做法</p
+            ><h3>一个页面，一次批准。</h3
+            ><div class="canonical-post"
+              ><span class="frame-line frame-top"></span
+              ><span class="frame-line frame-right"></span
+              ><span class="frame-line frame-bottom"></span
+              ><span class="frame-line frame-left"></span
+              ><img
+                src="/assets/brand/signoffwp-logo.svg"
+                alt="SignoffWP"
+              /><strong>about-us</strong
+              ><span class="language-count"
+                >v<b data-language-count>3</b> 已批准</span
+              ></div
+            ><p class="architecture-foot"
+              >线上页面保持不变。每个版本、每次批准，都有记录。</p
+            ></article
+          ></div
+        ></section
+      ><section class="features" id="features" aria-labelledby="features-title"
+        ><div class="feature-stage"
+          ><p class="section-kicker" id="features-title">SignoffWP 能做什么</p
+          ><div class="feature-stack"
+            ><article class="feature-card migration-card"
+              ><h2>放心修改，<br /><em>批准</em>后才上线。</h2
+              ><div class="feature-lede"
+                ><strong>保存待审，而不是直接更新。</strong
+                ><p
+                  >在已发布的页面上，编辑器多了一个“保存待审”按钮。改动会另存为一个带名称和日期的版本，访客看到的仍是线上页面。</p
+                ></div
+              ><div class="migration-steps"
+                ><div
+                  ><b>01</b><h3>编辑</h3
+                  ><p
+                    >在你熟悉的编辑器里修改任何已发布页面，区块编辑器或经典编辑器都可以。</p
+                  ></div
+                ><div
+                  ><b>02</b><h3>保存</h3
+                  ><p
+                    >改动存入一个具名版本，例如
+                    About-2026-11-27-v1。线上网站完全不动。</p
+                  ></div
+                ><div
+                  ><b>03</b><h3>批准</h3
+                  ><p
+                    >审核者与线上版本对比后批准。可以立即发布，也可以定时发布。</p
+                  ></div
+                ><a class="pill pill-white" href="/download/"
+                  >免费开始使用
+                  <img src="/assets/icons/arrow-cta.svg" alt="" /></a></div
+              ><div
+                class="terminal"
+                aria-label="一个版本的记录：保存、提交、批准和发布"
+                ><div class="terminal-head"
+                  ><span><i></i><i></i><i></i></span><b>记录</b></div
+                ><div class="terminal-body" aria-hidden="true"
+                  ><p
+                    ><strong
+                      data-terminal-line="~ 关于我们 · 版本 v1"
+                    ></strong></p
+                  ><p
+                    ><span
+                      data-terminal-line="✓ 由 Mei（编辑）保存，10:42"
+                    ></span></p
+                  ><p><span data-terminal-line="✓ 已提交审核"></span></p
+                  ><p
+                    ><span
+                      data-terminal-line="✓ 由 Grace（审核者）批准"
+                    ></span></p
+                  ><p class="terminal-accent"
+                    ><span
+                      data-terminal-line="09:00 发布。每一步都有记录。"
+                    ></span></p
+                  ><p class="terminal-accent terminal-prompt-final"
+                    >~ <i class="cursor"></i></p></div></div></article
+            ><article class="feature-card editor-card"
+              ><h2>每个页面都先看到，<br />比任何人都早。</h2
+              ><div class="feature-lede"
+                ><strong>全站预览。</strong
+                ><p
+                  >在整个网站上预览改动，而不只是单独一篇文章：菜单、列表、页头和相关文章都会显示改动，访客看到的仍是线上版本。</p
+                ></div
+              ><div class="editor-points"
+                ><strong>带着改动<br />浏览整个网站。</strong
+                ><ul
+                  ><li>在页面之间点击链接，改动一路跟着你</li
+                  ><li>并排对比线上与版本，同步滚动</li
+                  ><li>从工具栏切换版本，或回到线上网站</li
+                  ><li>工具栏挡住页面时可以隐藏</li></ul
+                ></div
+              ><div
+                class="editor-demo"
+                aria-label="全站预览演示：在线上网站与各个版本之间切换"
+                ><div class="editor-demo-bar"
+                  ><span class="editor-dots"><i></i><i></i><i></i></span
+                  ><span>example.com / about-us</span><b><i></i> 预览</b></div
+                ><div class="editor-demo-workspace"
+                  ><aside class="editor-rail" aria-hidden="true"
+                    ><b>W</b><i></i><i></i><i></i><i></i></aside
+                  ><div class="editor-canvas"
+                    ><small>页面 / 关于我们</small
+                    ><h3 data-editor-title>二十年，<br />静心匠造。</h3
+                    ><span class="editor-line editor-line-long"></span
+                    ><span class="editor-line editor-line-mid"></span
+                    ><span class="editor-line editor-line-short"></span
+                    ><div class="editor-art"
+                      ><span data-editor-location>线上网站</span
+                      ><i class="editor-sun"></i
+                      ><i class="editor-hill editor-hill-left"></i
+                      ><i class="editor-hill editor-hill-right"></i></div></div
+                  ><aside class="editor-languages"
+                    ><header><strong>版本</strong><em>SIGNOFFWP</em></header
+                    ><div class="editor-current"
+                      ><span data-editor-code>线</span
+                      ><b data-editor-name>线上网站</b><i>⌄</i></div
+                    ><div
+                      class="editor-language-list"
+                      role="group"
+                      aria-label="预览版本"
+                      ><button
+                        type="button"
+                        data-editor-language="0"
+                        aria-pressed="true"
+                        ><span>线</span>线上网站</button
+                      ><button
+                        type="button"
+                        data-editor-language="1"
+                        aria-pressed="false"
+                        ><span>v1</span>草稿</button
+                      ><button
+                        type="button"
+                        data-editor-language="2"
+                        aria-pressed="false"
+                        ><span>v2</span>已提交</button
+                      ><button
+                        type="button"
+                        data-editor-language="3"
+                        aria-pressed="false"
+                        ><span>v3</span>已批准</button
+                      ></div
+                    ><button class="editor-copy-button" type="button"
+                      >与线上对比 <span>→</span></button
+                    ></aside
+                  ></div
+                ></div
+              ></article
+            ><article class="feature-card seo-card changeset-card"
+              ><i class="changeset-mark" aria-hidden="true"></i
+              ><h2>一个版本，<br />多个页面。</h2
+              ><div class="feature-lede"
+                ><strong>改动多处，一次批准。</strong
+                ><p
+                  >一个版本可以同时包含一个页面、它的翻译、一篇新文章和网站的页头设置。它们一起审核、一起发布，必要时也一起还原。</p
+                ></div
+              ><div class="seo-routes"
+                ><p><span>/about-us/</span><b>页面</b></p
+                ><p><span>/zh-hant/about-us/</span><b>WPML 翻译 · Pro</b></p
+                ><p><span>/news/new-showroom/</span><b>新文章</b></p
+                ><p><span>页头设置</span><b>ACF 选项页 · Pro</b></p
+                ><p
+                  ><span>showroom.jpg</span><b>上传的文件，发布前保持私密</b></p
+                ></div
+              ></article
+            ><article class="feature-card commerce-card"
+              ><h2>熟悉你正在使用的<br />各种插件。</h2
+              ><div class="feature-lede"
+                ><strong>理解 ACF、WPML 和 Yoast SEO。</strong
+                ><p
+                  >SignoffWP Pro 能把 ACF 字段和 ACF Pro
+                  选项页保存在版本中，以各自的 WPML
+                  语言发布每个翻译，在预览中显示该版本的 Yoast SEO 标签，并把
+                  Elementor 页面和 WooCommerce 商品（含其变体）保存在版本中。</p
+                ></div
+              ><div class="commerce-copy"
+                ><ul class="integration-names"
+                  ><li>ACF Pro</li
+                  ><li>WPML</li
+                  ><li>Yoast SEO</li
+                  ><li>Elementor</li
+                  ><li>WooCommerce</li></ul
+                ><p>一个授权涵盖所有集成，从不按附加组件单独收费。</p></div
+              ><div class="product-card review-card"
+                ><div class="review-head"
+                  ><span>审核</span><b>About-2026-11-27-v1</b></div
+                ><ul class="review-items"
+                  ><li><span>首屏文字</span><em>ACF 字段</em></li
+                  ><li><span>页头电话</span><em>选项页</em></li
+                  ><li><span>关于我们（英文）</span><em>WPML 翻译</em></li
+                  ><li><span>SEO 标题</span><em>Yoast SEO</em></li></ul
+                ><div class="product-card-copy" aria-live="polite"
+                  ><span class="product-language" data-product-language
+                    >草稿</span
+                  ><h3 data-product-title>由 Mei 保存</h3
+                  ><p data-product-description
+                    >4 处改动，保存在同一个版本中。<br />线上网站没有变化。</p
+                  ><strong data-product-price>等待中</strong></div
+                ></div
+              ></article
+            ></div
+          ></div
+        ><div class="supporting-features"
+          ><article
+            ><img src="/assets/icons/icon-search.svg" alt="" /><h3>并排对比</h3
+            ><p
+              >版本与线上网站分别在两个框架中显示，链接与滚动保持同步。</p
+            ></article
+          ><article
+            ><img src="/assets/icons/icon-update.svg" alt="" /><h3>定时发布</h3
+            ><p
+              >由批准者选定时间，WordPress
+              的计划任务按时发布。若执行延迟，会在审核页面上标示。</p
+            ></article
+          ><article
+            ><img src="/assets/icons/icon-code.svg" alt="" /><h3>还原或恢复</h3
+            ><p
+              >撤销一个已发布的版本，或把页面恢复到任意一个较早版本上线后的样子。两者都通过一个新版本完成；如果页面在此之后被改过，则不写入任何内容。</p
+            ></article
+          ><article
+            ><img src="/assets/icons/icon-lock.svg" alt="" /><h3
+              >无需登录即可分享</h3
+            ><p
+              >把版本的私密链接发给客户。链接会过期，可以随时撤销，而且永不缓存。</p
+            ></article
+          ><article
+            ><img src="/assets/icons/icon-theme.svg" alt="" /><h3>审核者角色</h3
+            ><p>审核者可以批准、要求修改或拒绝，但不能编辑内容。</p></article
+          ><article
+            ><img src="/assets/icons/icon-acf.svg" alt="" /><h3
+              >值得信赖的记录</h3
+            ><p
+              >每次保存、提交、批准和发布都有记录，每条记录与上一条相连，在
+              SignoffWP 之外做的修改因此会显露出来。</p
+            ></article
+          ><div class="make-sense"
+            ><img src="/assets/icons/make-sense.svg" alt="" /><span
+              >未经<em>批准</em>，<br />绝不上线。</span
+            ></div
+          ></div
+        ><div class="notice-bar feature-notice"
+          ><p data-short="每一处改动，上线前都经过批准"
+            >终身授权 $279 起<span>|</span>前 100 位客户享首发价</p
+          ><a href="#pricing"
+            >查看价格
+            <img src="/assets/icons/arrow-cta.svg" alt="" /></a></div></section
+      ><section
+        class="comparison-section"
+        id="comparison"
+        aria-labelledby="comparison-title"
+        ><p class="section-kicker">比较</p
+        ><h2 id="comparison-title">为什么不只用 WordPress，或测试站？</h2
+        ><p class="section-intro"
+          >原生 WordPress
+          按下“更新”就立即上线。测试站能保护线上网站，但需要一直保持同步。SignoffWP
+          让你在现有网站上就有审核步骤。</p
+        ><div class="comparison-table-wrap"
+          ><table
+            ><thead
+              ><tr
+                ><th></th
+                ><th
+                  ><img
+                    src="/assets/brand/signoffwp-logo.svg"
+                    alt="SignoffWP" /></th
+                ><th>只用 WordPress</th><th>测试站</th></tr
+              ></thead
+            ><tbody
+              ><tr
+                ><th>修改已发布页面，而不改动线上</th
+                ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                ><td><img src="/assets/icons/status-no.svg" alt="否" /></td
+                ><td
+                  ><img src="/assets/icons/status-yes.svg" alt="是" /></td></tr
+              ><tr
+                ><th>在整个网站上预览改动</th
+                ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                ><td>仅单一页面</td
+                ><td
+                  ><img src="/assets/icons/status-yes.svg" alt="是" /></td></tr
+              ><tr
+                ><th>将网站设置（ACF 选项页）保留待审（Pro）</th
+                ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                ><td><img src="/assets/icons/status-no.svg" alt="否" /></td
+                ><td
+                  ><img src="/assets/icons/status-yes.svg" alt="是" /></td></tr
+              ><tr
+                ><th>指定审核者、批准与记录</th
+                ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                ><td><img src="/assets/icons/status-no.svg" alt="否" /></td
+                ><td><img src="/assets/icons/status-no.svg" alt="否" /></td></tr
+              ><tr
+                ><th>在真实网站上审核，无需同步回去</th
+                ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                ><td><img src="/assets/icons/status-no.svg" alt="否" /></td></tr
+              ><tr
+                ><th>定时发布已发布页面的改动</th
+                ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                ><td>仅限新文章</td><td>手动推送</td></tr
+              ><tr
+                ><th>一步撤销已发布的改动</th
+                ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                ><td>单篇文章的修订版本</td><td>从备份恢复</td></tr
+              ></tbody
+            ></table
+          ></div
+        ></section
+      ><section class="pricing" id="pricing" aria-labelledby="pricing-title"
+        ><p class="section-kicker">价格</p
+        ><h2 id="pricing-title">免费开始。一个授权，所有集成。</h2
+        ><p class="section-intro"
+          >核心插件免费：全站预览、版本、审批、定时发布和还原。Pro
+          为你网站使用的插件提供集成，每个付费方案都包含全部集成。</p
+        ><div class="price-grid price-grid--4"
+          ><article class="price-card"
+            ><h3>免费</h3><p class="price">$0</p><p>完整的审核流程。</p
+            ><ul
+              ><li>未保存改动的全站预览</li
+              ><li>保存待审的版本</li
+              ><li>审批、定时发布和还原</li
+              ><li>分享链接与审核者角色</li></ul
+            ><a href="/download/">免费下载</a></article
+          ><article class="price-card"
+            ><h3>Single</h3><p class="price">$69 <small>/ 年</small></p
+            ><p>适合一个线上网站。</p
+            ><ul
+              ><li><strong>包含免费版全部功能</strong></li
+              ><li>ACF 字段和 ACF Pro 选项页</li
+              ><li>WPML：每种语言就地发布</li
+              ><li>预览中的 Yoast SEO</li
+              ><li>Elementor 页面和 WooCommerce 商品</li
+              ><li>签名自动更新</li></ul
+            ><a href="/checkout-preview/?plan=single">购买 Single</a></article
+          ><article class="price-card featured"
+            ><div class="popular">最受欢迎</div><h3>Business</h3
+            ><p class="price">$149 <small>/ 年</small></p
+            ><p>适合工作室的客户网站。</p
+            ><ul
+              ><li><strong>包含 Single 全部功能</strong></li
+              ><li>5 个线上网站</li
+              ><li>测试站副本免费</li></ul
+            ><a
+              class="pill business-cta"
+              href="/checkout-preview/?plan=business"
+              >购买 Business
+              <img src="/assets/icons/arrow-cta.svg" alt="" /></a></article
+          ><article class="price-card"
+            ><h3>Agency</h3><p class="price">$279 <small>/ 年</small></p
+            ><p>适合代理公司。</p
+            ><ul
+              ><li><strong>包含 Single 全部功能</strong></li
+              ><li>不限数量的线上网站</li
+              ><li>测试站副本免费</li></ul
+            ><a href="/checkout-preview/?plan=agency">购买 Agency</a></article
+          ></div
+        ><details class="plan-compare"
+          ><summary
+            ><span class="pc-label pc-closed">比较所有方案</span
+            ><span class="pc-label pc-open">收起比较</span
+            ><svg
+              class="pc-chevron"
+              viewBox="0 0 20 20"
+              width="14"
+              height="14"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 7.5 10 12.5 15 7.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path></svg></summary
+          ><div class="pc-scroll"
+            ><table class="pc-table"
+              ><thead
+                ><tr
+                  ><th scope="col"><span class="sr-only">功能</span></th
+                  ><th scope="col">免费</th><th scope="col">Single</th
+                  ><th scope="col">Business</th><th scope="col">Agency</th></tr
+                ><tr class="pc-price-row"
+                  ><th scope="row">价格</th><td>$0</td
+                  ><td>$69<small>/年</small></td
+                  ><td>$149<small>/年</small></td
+                  ><td>$279<small>/年</small></td></tr
+                ><tr class="pc-sites-row"
+                  ><th scope="row">网站数</th><td>不限</td><td>1</td><td>5</td
+                  ><td>不限</td></tr
+                ></thead
+              ><tbody
+                ><tr
+                  ><th scope="row">全站预览</th
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td
+                    ><img
+                      src="/assets/icons/status-yes.svg"
+                      alt="是" /></td></tr
+                ><tr
+                  ><th scope="row">版本、审核与批准</th
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td
+                    ><img
+                      src="/assets/icons/status-yes.svg"
+                      alt="是" /></td></tr
+                ><tr
+                  ><th scope="row">定时发布与还原</th
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td
+                    ><img
+                      src="/assets/icons/status-yes.svg"
+                      alt="是" /></td></tr
+                ><tr
+                  ><th scope="row">分享链接</th
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td
+                    ><img
+                      src="/assets/icons/status-yes.svg"
+                      alt="是" /></td></tr
+                ><tr
+                  ><th scope="row">ACF 字段与选项页</th
+                  ><td class="pc-no"
+                    ><img src="/assets/icons/status-no.svg" alt="否" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td
+                    ><img
+                      src="/assets/icons/status-yes.svg"
+                      alt="是" /></td></tr
+                ><tr
+                  ><th scope="row">WPML 多语言</th
+                  ><td class="pc-no"
+                    ><img src="/assets/icons/status-no.svg" alt="否" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td
+                    ><img
+                      src="/assets/icons/status-yes.svg"
+                      alt="是" /></td></tr
+                ><tr
+                  ><th scope="row">预览中的 Yoast SEO</th
+                  ><td class="pc-no"
+                    ><img src="/assets/icons/status-no.svg" alt="否" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td><img src="/assets/icons/status-yes.svg" alt="是" /></td
+                  ><td
+                    ><img
+                      src="/assets/icons/status-yes.svg"
+                      alt="是" /></td></tr
+                ><tr
+                  ><th scope="row">更新</th><td><span>下载 zip</span></td
+                  ><td><span>签名</span></td
+                  ><td><span>签名</span></td
+                  ><td><span>签名</span></td></tr
+                ></tbody
+              ></table
+            ></div
+          ><p class="pc-note"
+            >只有公开的线上网站计入方案。价格以美元计。</p
+          ></details
+        ><div class="founder"
+          ><div class="founder-copy"
+            ><span class="founder-badge">首发价</span><h3>终身授权</h3
+            ><p
+              >一次付款，只要 SignoffWP 仍在销售，就能一直使用 Pro
+              并获得更新。前 100 个终身授权享首发价。</p
+            ></div
+          ><div class="founder-right"
+            ><div class="founder-offer"
+              ><div class="founder-figures"
+                ><span class="founder-sites">1 个网站</span
+                ><span class="founder-price"
+                  >$279 <small>一次</small><s class="founder-was">$429</s></span
+                ></div
+              ><a
+                class="pill founder-cta"
+                href="/checkout-preview/?plan=lifetime_single"
+                aria-label="购买终身授权, 1 个网站"
+                >购买终身授权
+                <img src="/assets/icons/arrow-cta.svg" alt="" /></a></div
+            ><div class="founder-offer"
+              ><div class="founder-figures"
+                ><span class="founder-sites">5 个网站</span
+                ><span class="founder-price"
+                  >$449 <small>一次</small><s class="founder-was">$679</s></span
+                ></div
+              ><a
+                class="pill founder-cta"
+                href="/checkout-preview/?plan=lifetime"
+                aria-label="购买终身授权, 5 个网站"
+                >购买终身授权
+                <img src="/assets/icons/arrow-cta.svg" alt="" /></a></div
+            ><span class="founder-seats"
+              >前 100 位客户享首发价：尚余 100 个</span
+            ></div
+          ></div
+        ><p class="pricing-staging"
+          >只有公开的线上网站计入方案。本地副本和测试站地址上的副本免费且不限数量；每个授权另有
+          3 个名额，用于普通地址上的测试站副本。</p
+        ><div class="pricing-trust"
+          ><span>结账将在发布时开放</span><i></i
+          ><span>每个方案都包含所有集成</span><i></i><span>测试站副本免费</span
+          ><i></i><span>由香港 Assembly 打造</span></div
+        ></section
+      ><section class="faq" id="faq" aria-labelledby="faq-title"
+        ><p class="section-kicker">常见问题</p><h2 id="faq-title">常见问题</h2
+        ><p class="section-intro"
+          >还有其他问题？
+          <a href="mailto:support@signoffwp.com">发邮件给我们</a>。</p
+        ><div class="faq-list"
+          ><details class="faq-item"
+            ><summary>批准之前，线上网站会有任何改动吗？</summary
+            ><p
+              >不会。保存待审只会写入它的版本。在版本发布之前，访客、搜索引擎和页面缓存拿到的都是线上页面。</p
+            ></details
+          ><details class="faq-item"
+            ><summary>一定要使用审批吗？</summary
+            ><p
+              >不一定。SignoffWP
+              的设置向导会问你的团队如何工作：仅预览（全站预览，以及发布前可检查的版本）、可选审核（在一般保存旁多一个“保存待审”），或必须批准：除了你指定的人，每个改动都需要批准。</p
+            ></details
+          ><details class="faq-item"
+            ><summary>支持哪些编辑器？</summary
+            ><p
+              >区块编辑器和经典编辑器。使用 Pro 时，也支持 ACF 字段和 ACF Pro
+              选项页。</p
+            ></details
+          ><details class="faq-item"
+            ><summary>WordPress 以外的人可以审核改动吗？</summary
+            ><p
+              >可以。发送分享链接：无需登录就能打开版本，链接会过期、可以撤销，而且永不缓存。</p
+            ></details
+          ><details class="faq-item"
+            ><summary>保存版本之后，线上页面又被修改了怎么办？</summary
+            ><p
+              >发布会停止，并把版本标记为冲突，指出哪里改了，不写入任何内容。在当前线上页面的基础上重新保存版本即可解决。</p
+            ></details
+          ><details class="faq-item"
+            ><summary>免费插件有限制吗？</summary
+            ><p
+              >没有试用期，也没有锁定的功能。免费插件就是完整的审核流程；Pro
+              增加与其他插件的集成。</p
+            ></details
+          ></div
+        ></section
+      ></main
+    ><footer id="footer"
+      ><img
+        src="/assets/brand/signoffwp-logo.svg"
+        alt="SignoffWP"
+        width="461"
+        height="88"
+      /><nav
+        aria-label="Footer navigation"
+        style="grid-template-rows: repeat(5, auto)"
+        ><a href="https://docs.signoffwp.com" rel="noopener">文档</a
+        ><a href="#faq">常见问题</a><a href="#pricing">价格</a
+        ><a href="mailto:support@signoffwp.com">联系我们</a
+        ><a href="https://localewp.com" rel="noopener">LocaleWP</a
+        ><a class="foot-legal" href="/privacy/">隐私政策</a
+        ><a class="foot-legal" href="/terms/">服务条款</a
+        ><a class="foot-legal" href="/refund/">退款政策</a></nav
+      ><p
+        ><span class="foot-langs" aria-label="语言"
+          ><a href="/" hreflang="en" lang="en">English</a> ·
+          <a
+            href="/zh-cn/"
+            hreflang="zh-Hans"
+            lang="zh-Hans"
+            aria-current="page"
+            >简体中文</a
+          >
+          ·
+          <a href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></span
+        ><br />© 2026 SignoffWP. 未经批准，绝不上线。</p
+      ></footer
+    >
+  </body></html
+>
