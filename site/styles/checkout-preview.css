@@ -1,26 +1,3 @@
-.brand,
-.brand img {
-  height: 32px;
-}
-.sticky-brand,
-.sticky-brand img {
-  height: 22.6px;
-}
-@media (width>=901px) {
-  footer > img {
-    width: min(820px, calc(100% - (2 * var(--grid-edge)) - 420px));
-  }
-}
-@media (width<=900px) {
-  .brand,
-  .brand img {
-    height: 25.3px;
-  }
-  .sticky-brand,
-  .sticky-brand img {
-    height: 20px;
-  }
-}
 .legal[data-astro-cid-sb6l2mzp] {
   width: min(68ch, 100%);
   padding: clamp(8rem, 14vw, 11rem) var(--signoffwp-space-5)
@@ -126,9 +103,9 @@
   margin-top: var(--signoffwp-space-2);
   height: 46px;
   padding: 0 var(--signoffwp-space-5);
-  border: 1px solid var(--signoffwp-color-text);
-  border-radius: var(--signoffwp-radius-pill);
-  background: var(--signoffwp-color-text);
+  border: 1px solid var(--signoffwp-color-accent);
+  border-radius: 10px;
+  background: var(--signoffwp-color-accent);
   color: var(--signoffwp-color-text-inverse);
   font: inherit;
   font-weight: var(--signoffwp-weight-medium);
@@ -139,9 +116,8 @@
   display: inline-flex;
 }
 .il-btn[data-astro-cid-j2unvyck]:hover {
-  background: var(--signoffwp-color-accent);
-  border-color: var(--signoffwp-color-accent);
-  color: var(--signoffwp-black);
+  background: var(--signoffwp-color-accent-strong);
+  border-color: var(--signoffwp-color-accent-strong);
 }
 .il-btn[data-astro-cid-j2unvyck]:focus-visible {
   outline: 2px solid var(--signoffwp-color-accent);

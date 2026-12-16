@@ -1,4 +1,4 @@
-# SignoffWP local style preview
+# SignoffWP website preview
 
 This frontend snapshot comes from the signed-in SignoffWP preview on 16 December 2026. It includes the English, Simplified Chinese and Traditional Chinese homepages, plus Download, Checkout Preview, Privacy, Terms and Refund.
 
@@ -9,6 +9,10 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory site
 ```
 
 Open [http://127.0.0.1:4173/](http://127.0.0.1:4173/).
+
+## Hosted preview
+
+[GitHub Pages](https://hello3am.github.io/SignoffWP/) publishes the `site/` directory after each push to `main`.
 
 ## Edit the styles
 

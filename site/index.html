@@ -50,7 +50,7 @@
       content="Edit a live WordPress page without changing it: hold the change in a version, preview it across the whole site, and publish once a reviewer approves." /><link
       rel="icon"
       type="image/svg+xml"
-      href="/assets/brand/signoffwp-mark.svg" /><script
+      href="./assets/brand/signoffwp-mark.svg" /><script
       type="application/ld+json"
     >
       {
@@ -162,54 +162,29 @@
       }</script
     ><script type="application/json" id="signoffwp-demo">
       {
-        "ambient": [
-          { "lang": "en", "text": "Can we say twenty-five years, not twenty?" },
-          { "lang": "en", "text": "Approved. Publish on Monday at 9:00." },
-          {
-            "lang": "en",
-            "text": "The header phone number changes in this version too."
-          },
-          {
-            "lang": "en",
-            "text": "Checked it on the news page and the menu. Looks right."
-          },
-          {
-            "lang": "en",
-            "text": "Please hold the translation until legal has read it."
-          },
-          { "lang": "en", "text": "Sent the client a share link to review." },
-          {
-            "lang": "en",
-            "text": "Changes requested: the photo credit is missing."
-          },
-          {
-            "lang": "en",
-            "text": "Compared it with live side by side. Good to go."
-          }
-        ],
         "versions": [
           {
             "code": "L",
             "name": "Live site",
-            "title": "Twenty years<br />of quiet craft.",
+            "title": "Twenty years\u003cbr />of quiet craft.",
             "location": "LIVE SITE"
           },
           {
             "code": "v1",
             "name": "Version v1",
-            "title": "Twenty-five years<br />of quiet craft.",
+            "title": "Twenty-five years\u003cbr />of quiet craft.",
             "location": "v1 · DRAFT"
           },
           {
             "code": "v2",
             "name": "Version v2",
-            "title": "Twenty-five years<br />of careful craft.",
+            "title": "Twenty-five years\u003cbr />of careful craft.",
             "location": "v2 · SUBMITTED"
           },
           {
             "code": "v3",
             "name": "Version v3",
-            "title": "Twenty-five years<br />of careful work.",
+            "title": "Twenty-five years\u003cbr />of careful work.",
             "location": "v3 · APPROVED"
           }
         ],
@@ -217,111 +192,258 @@
           {
             "language": "DRAFT",
             "title": "Saved by Mei",
-            "description": "4 changes, held in one version.<br />The live site has not changed.",
+            "description": "4 changes, held in one version.\u003cbr />The live site has not changed.",
             "price": "Waiting"
           },
           {
             "language": "SUBMITTED",
             "title": "Sent for review",
-            "description": "Grace and the Reviewers<br />get one e-mail.",
+            "description": "Grace and the Reviewers\u003cbr />get one e-mail.",
             "price": "In review"
           },
           {
             "language": "APPROVED",
             "title": "Approved by Grace",
-            "description": "Scheduled for Monday, 09:00.<br />Still not live.",
+            "description": "Scheduled for Monday, 09:00.\u003cbr />Still not live.",
             "price": "Scheduled"
           },
           {
             "language": "PUBLISHED",
             "title": "Published",
-            "description": "All 4 changes went live together,<br />each in its own language.",
+            "description": "All 4 changes went live together,\u003cbr />each in its own language.",
             "price": "Live"
           }
         ]
       }</script
-    ><script>
-      document.documentElement.classList.add("motion-booting");
-      window.setTimeout(
-        () => document.documentElement.classList.remove("motion-booting"),
-        2500,
-      );</script
     ><script
       type="module"
-      src="/_astro/Home.astro_astro_type_script_index_0_lang.2Rkbos6q.js"
+      src="./_astro/Home.astro_astro_type_script_index_0_lang.2Rkbos6q.js"
     ></script
-    ><link rel="stylesheet" href="/styles/design.css" /><link
+    ><script src="./scripts/home-entrance.js"></script
+    ><link
+      rel="preload"
+      href="./assets/fonts/MonaSans-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin /><link rel="stylesheet" href="./styles/design.css" /><link
       rel="stylesheet"
-      href="/styles/home.css" /></head
-  ><body
+      href="./styles/home.css" /></head
+  ><body class="home-page"
     ><header class="site-header"
-      ><a class="brand" href="/" aria-label="SignoffWP home"
+      ><a class="brand" href="./" aria-label="SignoffWP home"
         ><img
-          src="/assets/brand/signoffwp-logo.svg"
+          src="./assets/brand/signoffwp-logo.svg"
           alt="SignoffWP"
           width="461"
           height="88" /></a
       ><nav aria-label="Primary navigation"
         ><a href="#features">Features</a><a href="#comparison">Compare</a
         ><a href="#pricing">Pricing</a><a href="#faq">FAQ</a
-        ><a class="lang-link" href="/zh-cn/" hreflang="zh-Hans" lang="zh-Hans"
+        ><a class="lang-link" href="./zh-cn/" hreflang="zh-Hans" lang="zh-Hans"
           >简体</a
-        ><a class="lang-link" href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant"
+        ><a class="lang-link" href="./zh-tw/" hreflang="zh-Hant" lang="zh-Hant"
           >繁體</a
         ></nav
-      ><a class="start-free" href="/download/">Start Free</a></header
+      ><details class="mobile-language"
+        ><summary aria-label="Change language (English)">EN</summary
+        ><ul class="mobile-language-options"
+          ><li
+            ><a
+              tabindex="0"
+              href="./"
+              hreflang="en"
+              lang="en"
+              aria-current="page"
+              >English</a
+            ></li
+          ><li
+            ><a tabindex="0" href="./zh-cn/" hreflang="zh-Hans" lang="zh-Hans"
+              >简体中文</a
+            ></li
+          ><li
+            ><a tabindex="0" href="./zh-tw/" hreflang="zh-Hant" lang="zh-Hant"
+              >繁體中文</a
+            ></li
+          ></ul
+        ></details
+      ><a class="start-free" href="./download/">Start Free</a></header
     ><header class="sticky-header" aria-label="Sticky navigation"
-      ><a class="sticky-brand" href="/" aria-label="SignoffWP home"
+      ><a class="sticky-brand" href="./" aria-label="SignoffWP home"
         ><img
-          src="/assets/brand/signoffwp-logo.svg"
+          src="./assets/brand/signoffwp-logo.svg"
           alt="SignoffWP"
           width="461"
           height="88" /></a
       ><nav aria-label="Primary navigation"
         ><a href="#features">Features</a><a href="#comparison">Compare</a
         ><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav
-      ><a class="sticky-start" href="/download/">Start Free</a></header
+      ><details class="mobile-language"
+        ><summary aria-label="Change language (English)">EN</summary
+        ><ul class="mobile-language-options"
+          ><li
+            ><a
+              tabindex="0"
+              href="./"
+              hreflang="en"
+              lang="en"
+              aria-current="page"
+              >English</a
+            ></li
+          ><li
+            ><a tabindex="0" href="./zh-cn/" hreflang="zh-Hans" lang="zh-Hans"
+              >简体中文</a
+            ></li
+          ><li
+            ><a tabindex="0" href="./zh-tw/" hreflang="zh-Hant" lang="zh-Hant"
+              >繁體中文</a
+            ></li
+          ></ul
+        ></details
+      ><a class="sticky-start" href="./download/">Start Free</a></header
     ><main id="top"
       ><section class="hero" aria-labelledby="hero-title"
-        ><div class="ambient-copy ambient-copy-a" aria-hidden="true"></div
-        ><div class="ambient-copy ambient-copy-b" aria-hidden="true"></div
-        ><div class="ambient-copy ambient-copy-c" aria-hidden="true"></div
-        ><div class="hero-content"
-          ><p class="eyebrow">Content approval for WordPress</p
-          ><h1 id="hero-title">Every change,<br />signed off.</h1
-          ><p class="hero-copy"
-            >Edit a live page, save it to a version and preview it across the
-            whole site. A reviewer approves it, and only then does it go live,
-            with a record of who approved what and when.</p
-          ><ul class="proof-list" aria-label="Core benefits"
-            ><li
-              ><img src="/assets/icons/check.svg" alt="" />Live site untouched
-              until approved</li
-            ><li
-              ><img src="/assets/icons/check.svg" alt="" />Whole-site
-              preview</li
-            ><li
-              ><img src="/assets/icons/check.svg" alt="" />A full approval
-              history</li
-            ></ul
-          ><div class="hero-actions"
-            ><a class="pill pill-dark" href="#pricing"
-              ><span>Get started</span>
-              <img src="/assets/icons/arrow-cta.svg" alt="" /></a
-            ><a class="pill pill-light" href="#how-it-works"
-              ><span>How it works</span>
-              <img src="/assets/icons/arrow-down.svg" alt="" /></a></div
-          ><p class="micro-proof"
-            ><i></i>Free core plugin · Pro adds ACF, WPML, Yoast SEO, Elementor
-            and WooCommerce</p
+        ><div class="hero-layout"
+          ><div class="hero-content"
+            ><p class="eyebrow">Content approval for WordPress</p
+            ><h1 id="hero-title" aria-label="Every change, signed off.">
+              Every change,<br /><span class="hero-phrases" aria-hidden="true"
+                ><span class="hero-stage"
+                  ><span class="hero-avatar"
+                    ><img
+                      src="./assets/preview/avatars/yellow.svg"
+                      alt=""
+                      width="128"
+                      height="128" /></span
+                  ><span class="hero-stage-copy">edited.</span></span
+                ><span class="hero-stage"
+                  ><span class="hero-avatar"
+                    ><img
+                      src="./assets/preview/avatars/blue.svg"
+                      alt=""
+                      width="128"
+                      height="128" /></span
+                  ><span class="hero-stage-copy">reviewed.</span></span
+                ><span class="hero-stage is-current"
+                  ><span class="hero-avatar"
+                    ><img
+                      src="./assets/preview/avatars/green.svg"
+                      alt=""
+                      width="128"
+                      height="128" /></span
+                  ><span class="hero-stage-copy">signed off.</span></span
+                ></span
+              ></h1
+            ><p class="hero-copy"
+              >Preview and approve WordPress changes before they go live.</p
+            ><div class="hero-actions"
+              ><a class="pill pill-dark" href="#pricing"
+                ><span>Get started</span>
+                <img src="./assets/icons/arrow-cta.svg" alt="" /></a
+              ><a class="pill pill-light" href="#site-preview"
+                ><span>Try the preview</span>
+                <img
+                  src="./assets/icons/arrow-down.svg"
+                  alt="" /></a></div></div></div
+        ><div class="preview-section" id="site-preview"
+          ><div class="preview-copy"
+            ><p class="section-kicker">Whole-site preview</p
+            ><h2 id="preview-title"
+              >See it on every page, before anyone else.</h2
+            ><p class="section-intro"
+              >See your changes on the real site while visitors still see the
+              live version.</p
+            ><details class="feature-details"
+              ><summary>Browse the site with your change.</summary
+              ><p
+                >Preview a change across the whole site, not one post on its
+                own: menus, listings, headers and related posts all show it,
+                while visitors still see live.</p
+              ><ul
+                ><li
+                  >Follow links from page to page; the change comes with you</li
+                ><li
+                  >Compare live and the version side by side, scrolling
+                  together</li
+                ><li
+                  >Switch versions, or go back to the live site, from the
+                  bar</li
+                ><li>Hide the bar when it covers the page</li></ul
+              ></details
+            ></div
+          ><div class="preview-visual"
+            ><div
+              class="editor-demo"
+              role="group"
+              aria-label="Site preview demo: switch between the live site and its versions"
+              ><div class="editor-demo-bar"
+                ><span class="editor-dots"><i></i><i></i><i></i></span
+                ><span>example.com / about-us</span><b><i></i> PREVIEW</b></div
+              ><div class="editor-demo-workspace"
+                ><aside class="editor-rail" aria-hidden="true"
+                  ><b>W</b><i></i><i></i><i></i><i></i></aside
+                ><div class="editor-canvas"
+                  ><small>PAGE / ABOUT US</small
+                  ><p class="editor-sample-title" data-editor-title
+                    >Twenty years<br />of quiet craft.</p
+                  ><span class="editor-line editor-line-long"></span
+                  ><span class="editor-line editor-line-mid"></span
+                  ><span class="editor-line editor-line-short"></span
+                  ><div class="editor-art"
+                    ><img
+                      src="./assets/preview/studio-about.webp"
+                      alt=""
+                      width="1200"
+                      height="400"
+                      loading="lazy"
+                      decoding="async"
+                    /><span data-editor-location aria-live="polite"
+                      >LIVE SITE</span
+                    ></div
+                  ></div
+                ><aside class="editor-languages"
+                  ><header><strong>Version</strong><em>SIGNOFFWP</em></header
+                  ><div
+                    class="editor-language-list"
+                    role="group"
+                    aria-label="Preview version"
+                    ><button
+                      type="button"
+                      data-editor-language="0"
+                      aria-pressed="true"
+                      ><span>L</span>Live site</button
+                    ><button
+                      type="button"
+                      data-editor-language="1"
+                      aria-pressed="false"
+                      ><span>v1</span>Draft</button
+                    ><button
+                      type="button"
+                      data-editor-language="2"
+                      aria-pressed="false"
+                      ><span>v2</span>Submitted</button
+                    ><button
+                      type="button"
+                      data-editor-language="3"
+                      aria-pressed="false"
+                      ><span>v3</span>Approved</button
+                    ></div
+                  ></aside
+                ></div
+              ></div
+            ><ul class="proof-list" aria-label="Core benefits"
+              ><li
+                ><img src="./assets/icons/check.svg" alt="" />Live site
+                untouched until approved</li
+              ><li
+                ><img src="./assets/icons/check.svg" alt="" />Whole-site
+                preview</li
+              ><li
+                ><img src="./assets/icons/check.svg" alt="" />A full approval
+                history</li
+              ></ul
+            ></div
           ></div
-        ><div class="notice-bar"
-          ><p data-short="Every change, approved before it is live"
-            >Lifetime licences from $279<span>|</span>launch price for the first
-            100 customers</p
-          ><a href="#pricing"
-            >See pricing
-            <img src="/assets/icons/arrow-cta.svg" alt="" /></a></div></section
+        ></section
       ><section
         class="how-it-works"
         id="how-it-works"
@@ -370,12 +492,10 @@
               ><span class="frame-line frame-bottom"></span
               ><span class="frame-line frame-left"></span
               ><img
-                src="/assets/brand/signoffwp-logo.svg"
+                src="./assets/brand/signoffwp-logo.svg"
                 alt="SignoffWP"
               /><strong>about-us</strong
-              ><span class="language-count"
-                >v<b data-language-count>3</b> approved</span
-              ></div
+              ><span class="language-count">v<b>3</b> approved</span></div
             ><p class="architecture-foot"
               >The live page stays put. Every version and every approval, on
               record.</p
@@ -384,230 +504,299 @@
         ></section
       ><section class="features" id="features" aria-labelledby="features-title"
         ><div class="feature-stage"
-          ><p class="section-kicker" id="features-title">What SignoffWP does</p
           ><div class="feature-stack"
             ><article class="feature-card migration-card"
-              ><h2>Change it.<br />Ship it <em>signed off.</em></h2
-              ><div class="feature-lede"
-                ><strong>Save for review, not Update.</strong
-                ><p
-                  >On a published page the editor gets a Save for review button.
-                  The change is held aside, named and dated, while visitors keep
-                  seeing the live page.</p
-                ></div
-              ><div class="migration-steps"
-                ><div
-                  ><b>01</b><h3>Edit</h3
+              ><div class="feature-copy"
+                ><h2 id="features-title"
+                  >Change it. Ship it <em>signed off.</em></h2
+                ><div class="feature-lede"
+                  ><strong>Save for review, not Update.</strong
                   ><p
-                    >Change any published page in the editor you already use,
-                    block or classic.</p
+                    >On a published page the editor gets a Save for review
+                    button. The change is held aside, named and dated, while
+                    visitors keep seeing the live page.</p
                   ></div
-                ><div
-                  ><b>02</b><h3>Hold</h3
-                  ><p
-                    >The change goes into a named version, such as
-                    About-2026-11-27-v1. Nothing on the live site moves.</p
-                  ></div
-                ><div
-                  ><b>03</b><h3>Approve</h3
-                  ><p
-                    >A reviewer compares it with live and approves. Publish now,
-                    or on a schedule.</p
-                  ></div
-                ><a class="pill pill-white" href="/download/"
+                ><a class="pill pill-white" href="./download/"
                   >Get started free
-                  <img src="/assets/icons/arrow-cta.svg" alt="" /></a></div
+                  <img src="./assets/icons/arrow-cta.svg" alt="" /></a></div
               ><div
-                class="terminal"
-                aria-label="A version's history: saved, submitted, approved and published"
-                ><div class="terminal-head"
-                  ><span><i></i><i></i><i></i></span><b>History</b></div
-                ><div class="terminal-body" aria-hidden="true"
-                  ><p
-                    ><strong
-                      data-terminal-line="~ About us · version v1"
-                    ></strong></p
-                  ><p
+                class="activity-stage"
+                role="img"
+                aria-label="A version&#x27;s history: saved, submitted, approved and published"
+                ><div class="activity-window" aria-hidden="true"
+                  ><div class="activity-header"
                     ><span
-                      data-terminal-line="✓ Saved by Mei (Editor), 10:42"
-                    ></span></p
-                  ><p
-                    ><span
-                      data-terminal-line="✓ Submitted for review"
-                    ></span></p
-                  ><p
-                    ><span
-                      data-terminal-line="✓ Approved by Grace (Reviewer)"
-                    ></span></p
-                  ><p class="terminal-accent"
-                    ><span
-                      data-terminal-line="Published 09:00. Every step on record."
-                    ></span></p
-                  ><p class="terminal-accent terminal-prompt-final"
-                    >~ <i class="cursor"></i></p></div></div></article
-            ><article class="feature-card editor-card"
-              ><h2>See it on every page,<br />before anyone else.</h2
-              ><div class="feature-lede"
-                ><strong>Site preview.</strong
-                ><p
-                  >Preview a change across the whole site, not one post on its
-                  own: menus, listings, headers and related posts all show it,
-                  while visitors still see live.</p
+                      class="product-glyph"
+                      data-tone="blue"
+                      aria-hidden="true"
+                      ><img src="./assets/icons/icon-update.svg" alt="" /></span
+                    ><span><b>History</b><small>About us · v1</small></span
+                    ><div class="activity-meter"
+                      ><i></i><i></i><i></i></div></div
+                  ><ol class="activity-events"
+                    ><li data-tone="blue"
+                      ><span
+                        class="product-glyph"
+                        data-tone="blue"
+                        aria-hidden="true"
+                        ><img src="./assets/icons/icon-code.svg" alt="" /></span
+                      ><span>Saved by Mei (Editor), 10:42</span></li
+                    ><li data-tone="amber"
+                      ><span
+                        class="product-glyph"
+                        data-tone="amber"
+                        aria-hidden="true"
+                        ><img src="./assets/icons/icon-lock.svg" alt="" /></span
+                      ><span>Submitted for review</span></li
+                    ><li data-tone="green"
+                      ><span
+                        class="product-glyph"
+                        data-tone="green"
+                        aria-hidden="true"
+                        ><img src="./assets/icons/check.svg" alt="" /></span
+                      ><span>Approved by Grace (Reviewer)</span></li
+                    ></ol
+                  ></div
+                ><div class="activity-notice" aria-hidden="true"
+                  ><span
+                    class="product-glyph"
+                    data-tone="green"
+                    aria-hidden="true"
+                    ><img src="./assets/icons/check.svg" alt="" /></span
+                  ><span>Published 09:00. Every step on record.</span></div
                 ></div
-              ><div class="editor-points"
-                ><strong>Browse the site<br />with your change.</strong
-                ><ul
-                  ><li
-                    >Follow links from page to page; the change comes with
-                    you</li
-                  ><li
-                    >Compare live and the version side by side, scrolling
-                    together</li
-                  ><li
-                    >Switch versions, or go back to the live site, from the
-                    bar</li
-                  ><li>Hide the bar when it covers the page</li></ul
-                ></div
-              ><div
-                class="editor-demo"
-                aria-label="Site preview demo: switch between the live site and its versions"
-                ><div class="editor-demo-bar"
-                  ><span class="editor-dots"><i></i><i></i><i></i></span
-                  ><span>example.com / about-us</span
-                  ><b><i></i> PREVIEW</b></div
-                ><div class="editor-demo-workspace"
-                  ><aside class="editor-rail" aria-hidden="true"
-                    ><b>W</b><i></i><i></i><i></i><i></i></aside
-                  ><div class="editor-canvas"
-                    ><small>PAGE / ABOUT US</small
-                    ><h3 data-editor-title>Twenty years<br />of quiet craft.</h3
-                    ><span class="editor-line editor-line-long"></span
-                    ><span class="editor-line editor-line-mid"></span
-                    ><span class="editor-line editor-line-short"></span
-                    ><div class="editor-art"
-                      ><span data-editor-location>LIVE SITE</span
-                      ><i class="editor-sun"></i
-                      ><i class="editor-hill editor-hill-left"></i
-                      ><i class="editor-hill editor-hill-right"></i></div></div
-                  ><aside class="editor-languages"
-                    ><header><strong>Version</strong><em>SIGNOFFWP</em></header
-                    ><div class="editor-current"
-                      ><span data-editor-code>L</span
-                      ><b data-editor-name>Live site</b><i>⌄</i></div
-                    ><div
-                      class="editor-language-list"
-                      role="group"
-                      aria-label="Preview version"
-                      ><button
-                        type="button"
-                        data-editor-language="0"
-                        aria-pressed="true"
-                        ><span>L</span>Live site</button
-                      ><button
-                        type="button"
-                        data-editor-language="1"
-                        aria-pressed="false"
-                        ><span>v1</span>Draft</button
-                      ><button
-                        type="button"
-                        data-editor-language="2"
-                        aria-pressed="false"
-                        ><span>v2</span>Submitted</button
-                      ><button
-                        type="button"
-                        data-editor-language="3"
-                        aria-pressed="false"
-                        ><span>v3</span>Approved</button
-                      ></div
-                    ><button class="editor-copy-button" type="button"
-                      >Compare with live <span>→</span></button
-                    ></aside
+              ><ol class="migration-steps"
+                ><li class="step-card"
+                  ><div class="step-visual" data-tone="blue" aria-hidden="true"
+                    ><div class="step-notice"
+                      ><span
+                        class="product-glyph"
+                        data-tone="blue"
+                        aria-hidden="true"
+                        ><img src="./assets/icons/icon-code.svg" alt="" /></span
+                      ><div
+                        ><strong>About us</strong
+                        ><small>Save for review</small></div
+                      ><span class="step-status">v1</span></div
+                    ></div
+                  ><div class="step-copy"
+                    ><b>01</b><h3>Edit</h3
+                    ><p
+                      >Change any published page in the editor you already use,
+                      block or classic.</p
+                    ></div
+                  ></li
+                ><li class="step-card"
+                  ><div class="step-visual" data-tone="amber" aria-hidden="true"
+                    ><div class="step-notice"
+                      ><span
+                        class="product-glyph"
+                        data-tone="amber"
+                        aria-hidden="true"
+                        ><img src="./assets/icons/icon-lock.svg" alt="" /></span
+                      ><div
+                        ><strong>Version v1</strong
+                        ><small>Sent to reviewers</small></div
+                      ><span class="step-status">In review</span></div
+                    ></div
+                  ><div class="step-copy"
+                    ><b>02</b><h3>Hold</h3
+                    ><p
+                      >The change goes into a named version, such as
+                      About-2026-11-27-v1. Nothing on the live site moves.</p
+                    ></div
+                  ></li
+                ><li class="step-card"
+                  ><div class="step-visual" data-tone="green" aria-hidden="true"
+                    ><div class="step-notice"
+                      ><span
+                        class="product-glyph"
+                        data-tone="green"
+                        aria-hidden="true"
+                        ><img src="./assets/icons/check.svg" alt="" /></span
+                      ><div
+                        ><strong>Version v1</strong
+                        ><small>Scheduled for 09:00</small></div
+                      ><span class="step-status">Approved</span></div
+                    ></div
+                  ><div class="step-copy"
+                    ><b>03</b><h3>Approve</h3
+                    ><p
+                      >A reviewer compares it with live and approves. Publish
+                      now, or on a schedule.</p
+                    ></div
+                  ></li
+                ></ol
+              ></article
+            ><article class="feature-card changeset-card"
+              ><div class="feature-copy"
+                ><h2>One version. Many pages.</h2
+                ><div class="feature-lede"
+                  ><p
+                    >Review a page, a translation and a site setting together.
+                    Publish or revert them as one version.</p
                   ></div
                 ></div
-              ></article
-            ><article class="feature-card seo-card changeset-card"
-              ><i class="changeset-mark" aria-hidden="true"></i
-              ><h2>One version.<br />Many pages.</h2
-              ><div class="feature-lede"
-                ><strong>Change several things, sign off once.</strong
-                ><p
-                  >A version can hold a page, its translation, a new post and
-                  the site&#39;s header settings. They are reviewed together,
-                  published together and, if needed, reverted together.</p
-                ></div
-              ><div class="seo-routes"
-                ><p><span>/about-us/</span><b>Page</b></p
-                ><p
-                  ><span>/zh-hant/about-us/</span
-                  ><b>WPML translation · Pro</b></p
-                ><p><span>/news/new-showroom/</span><b>New post</b></p
-                ><p><span>Header settings</span><b>ACF options page · Pro</b></p
-                ><p
-                  ><span>showroom.jpg</span
-                  ><b>Upload, private until published</b></p
+              ><div class="changeset-visual"
+                ><div class="changeset-header"
+                  ><span
+                    class="product-glyph"
+                    data-tone="blue"
+                    aria-hidden="true"
+                    ><img src="./assets/icons/icon-theme.svg" alt="" /></span
+                  ><b>Showroom-2026-11-27-v1</b><span>5 changes</span></div
+                ><ul class="seo-routes"
+                  ><li data-tone="blue"
+                    ><span
+                      class="product-glyph"
+                      data-tone="blue"
+                      aria-hidden="true"
+                      ><img src="./assets/icons/icon-theme.svg" alt="" /></span
+                    ><span>/about-us/</span><b>Page</b></li
+                  ><li data-tone="purple"
+                    ><span
+                      class="product-glyph"
+                      data-tone="purple"
+                      aria-hidden="true"
+                      ><img src="./assets/icons/icon-code.svg" alt="" /></span
+                    ><span>/zh-hant/about-us/</span
+                    ><b>WPML translation · Pro</b></li
+                  ><li data-tone="blue"
+                    ><span
+                      class="product-glyph"
+                      data-tone="blue"
+                      aria-hidden="true"
+                      ><img src="./assets/icons/icon-update.svg" alt="" /></span
+                    ><span>/news/new-showroom/</span><b>New post</b></li
+                  ><li data-tone="amber"
+                    ><span
+                      class="product-glyph"
+                      data-tone="amber"
+                      aria-hidden="true"
+                      ><img src="./assets/icons/icon-acf.svg" alt="" /></span
+                    ><span>Header settings</span
+                    ><b>ACF options page · Pro</b></li
+                  ><li data-tone="green"
+                    ><span
+                      class="product-glyph"
+                      data-tone="green"
+                      aria-hidden="true"
+                      ><img src="./assets/icons/icon-lock.svg" alt="" /></span
+                    ><span>showroom.jpg</span
+                    ><b>Upload, private until published</b></li
+                  ></ul
                 ></div
               ></article
             ><article class="feature-card commerce-card"
-              ><h2>Fluent in the plugins<br />you already run.</h2
-              ><div class="feature-lede"
-                ><strong>ACF, WPML and Yoast SEO, understood.</strong
-                ><p
-                  >SignoffWP Pro holds ACF fields and ACF Pro options pages in a
-                  version, publishes each translation in its own WPML language,
-                  shows the version&#39;s Yoast SEO tags in preview, and holds
-                  Elementor pages and WooCommerce products with their
-                  variations.</p
+              ><div class="feature-copy"
+                ><h2>Fluent in the plugins you already run.</h2
+                ><div class="feature-lede"
+                  ><p
+                    >Keep changes from the plugins your team already uses in the
+                    same approval workflow.</p
+                  ></div
+                ><div class="commerce-copy"
+                  ><ul class="integration-names"
+                    ><li>ACF Pro</li
+                    ><li>WPML</li
+                    ><li>Yoast SEO</li
+                    ><li>Elementor</li
+                    ><li>WooCommerce</li></ul
+                  ><p
+                    >One licence covers every integration. Never sold per
+                    add-on.</p
+                  ></div
+                ><details class="feature-details"
+                  ><summary>Integration details</summary
+                  ><p
+                    >SignoffWP Pro holds ACF fields and ACF Pro options pages in
+                    a version, publishes each translation in its own WPML
+                    language, shows the version&#39;s Yoast SEO tags in preview,
+                    and holds Elementor pages and WooCommerce products with
+                    their variations.</p
+                  ></details
                 ></div
-              ><div class="commerce-copy"
-                ><ul class="integration-names"
-                  ><li>ACF Pro</li
-                  ><li>WPML</li
-                  ><li>Yoast SEO</li
-                  ><li>Elementor</li
-                  ><li>WooCommerce</li></ul
-                ><p
-                  >One licence covers every integration. Never sold per
-                  add-on.</p
-                ></div
-              ><div class="product-card review-card"
-                ><div class="review-head"
-                  ><span>Reviews</span><b>About-2026-11-27-v1</b></div
-                ><ul class="review-items"
-                  ><li><span>Hero text</span><em>ACF field</em></li
-                  ><li><span>Header phone</span><em>Options page</em></li
-                  ><li
-                    ><span>About us (Chinese)</span
-                    ><em>WPML translation</em></li
-                  ><li><span>SEO title</span><em>Yoast SEO</em></li></ul
-                ><div class="product-card-copy" aria-live="polite"
-                  ><span class="product-language" data-product-language
-                    >DRAFT</span
-                  ><h3 data-product-title>Saved by Mei</h3
-                  ><p data-product-description
-                    >4 changes, held in one version.<br />The live site has not
-                    changed.</p
-                  ><strong data-product-price>Waiting</strong></div
+              ><div class="review-stage" data-review-state="draft"
+                ><div class="review-card"
+                  ><div class="review-head"
+                    ><span
+                      class="product-glyph"
+                      data-tone="blue"
+                      aria-hidden="true"
+                      ><img src="./assets/icons/icon-code.svg" alt="" /></span
+                    ><span>Reviews</span><b>About-2026-11-27-v1</b></div
+                  ><ul class="review-items"
+                    ><li data-tone="blue"
+                      ><span
+                        class="product-glyph"
+                        data-tone="blue"
+                        aria-hidden="true"
+                        ><img src="./assets/icons/icon-acf.svg" alt="" /></span
+                      ><span>Hero text</span><em>ACF field</em></li
+                    ><li data-tone="amber"
+                      ><span
+                        class="product-glyph"
+                        data-tone="amber"
+                        aria-hidden="true"
+                        ><img
+                          src="./assets/icons/icon-theme.svg"
+                          alt="" /></span
+                      ><span>Header phone</span><em>Options page</em></li
+                    ><li data-tone="purple"
+                      ><span
+                        class="product-glyph"
+                        data-tone="purple"
+                        aria-hidden="true"
+                        ><img src="./assets/icons/icon-code.svg" alt="" /></span
+                      ><span>About us (Chinese)</span
+                      ><em>WPML translation</em></li
+                    ><li data-tone="green"
+                      ><span
+                        class="product-glyph"
+                        data-tone="green"
+                        aria-hidden="true"
+                        ><img
+                          src="./assets/icons/icon-search.svg"
+                          alt="" /></span
+                      ><span>SEO title</span><em>Yoast SEO</em></li
+                    ></ul
+                  ></div
+                ><div class="review-notification"
+                  ><span
+                    class="product-glyph"
+                    data-tone="blue"
+                    aria-hidden="true"
+                    ><img src="./assets/icons/check.svg" alt="" /></span
+                  ><div class="product-card-copy"
+                    ><span class="product-language" data-product-language
+                      >DRAFT</span
+                    ><h3 data-product-title>Saved by Mei</h3
+                    ><p data-product-description
+                      >4 changes, held in one version.<br />The live site has
+                      not changed.</p
+                    ><strong data-product-price>Waiting</strong></div
+                  ></div
                 ></div
               ></article
             ></div
           ></div
         ><div class="supporting-features"
           ><article
-            ><img src="/assets/icons/icon-search.svg" alt="" /><h3
+            ><img src="./assets/icons/icon-search.svg" alt="" /><h3
               >Compare side by side</h3
             ><p
               >The version and the live site in two frames, with links and
               scrolling kept in step.</p
             ></article
           ><article
-            ><img src="/assets/icons/icon-update.svg" alt="" /><h3
+            ><img src="./assets/icons/icon-update.svg" alt="" /><h3
               >Publish on a schedule</h3
             ><p
               >An approver picks the time and WordPress&#39;s scheduled tasks
               publish it. A late run is flagged on the Reviews screen.</p
             ></article
           ><article
-            ><img src="/assets/icons/icon-code.svg" alt="" /><h3
+            ><img src="./assets/icons/icon-code.svg" alt="" /><h3
               >Revert or restore</h3
             ><p
               >Undo a published version, or bring pages back to how they looked
@@ -615,38 +804,28 @@
               is written if the page has changed since.</p
             ></article
           ><article
-            ><img src="/assets/icons/icon-lock.svg" alt="" /><h3
+            ><img src="./assets/icons/icon-lock.svg" alt="" /><h3
               >Share without a login</h3
             ><p
               >Send a client a private link to the version. It expires, you can
               revoke it, and it is never cached.</p
             ></article
           ><article
-            ><img src="/assets/icons/icon-theme.svg" alt="" /><h3
+            ><img src="./assets/icons/icon-theme.svg" alt="" /><h3
               >A Reviewer role</h3
             ><p
               >Reviewers approve, ask for changes or reject, without being able
               to edit content.</p
             ></article
           ><article
-            ><img src="/assets/icons/icon-acf.svg" alt="" /><h3
+            ><img src="./assets/icons/icon-acf.svg" alt="" /><h3
               >A history you can trust</h3
             ><p
               >Every save, submit, approval and publish is recorded, each entry
               chained to the last, so an edit made outside SignoffWP shows.</p
             ></article
-          ><div class="make-sense"
-            ><img src="/assets/icons/make-sense.svg" alt="" /><span
-              >Nothing goes<br />live <em>unsigned.</em></span
-            ></div
           ></div
-        ><div class="notice-bar feature-notice"
-          ><p data-short="Every change, approved before it is live"
-            >Lifetime licences from $279<span>|</span>launch price for the first
-            100 customers</p
-          ><a href="#pricing"
-            >See pricing
-            <img src="/assets/icons/arrow-cta.svg" alt="" /></a></div></section
+        ></section
       ><section
         class="comparison-section"
         id="comparison"
@@ -658,55 +837,67 @@
           >Plain WordPress publishes the moment you press Update. A staging site
           keeps live safe, but it has to be kept in sync. SignoffWP gives you
           the review step on the site you already have.</p
-        ><div class="comparison-table-wrap"
+        ><div
+          class="comparison-table-wrap"
+          role="region"
+          aria-labelledby="comparison-title"
+          tabindex="0"
           ><table
             ><thead
               ><tr
                 ><th></th
                 ><th
                   ><img
-                    src="/assets/brand/signoffwp-logo.svg"
+                    src="./assets/brand/signoffwp-logo.svg"
                     alt="SignoffWP" /></th
                 ><th>WordPress alone</th><th>A staging site</th></tr
               ></thead
             ><tbody
               ><tr
                 ><th>Change a published page without changing live</th
-                ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
-                ><td><img src="/assets/icons/status-no.svg" alt="No" /></td
+                ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                ><td><img src="./assets/icons/status-no.svg" alt="No" /></td
                 ><td
-                  ><img src="/assets/icons/status-yes.svg" alt="Yes" /></td></tr
+                  ><img
+                    src="./assets/icons/status-yes.svg"
+                    alt="Yes" /></td></tr
               ><tr
                 ><th>Preview the change across the whole site</th
-                ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
                 ><td>One page only</td
                 ><td
-                  ><img src="/assets/icons/status-yes.svg" alt="Yes" /></td></tr
+                  ><img
+                    src="./assets/icons/status-yes.svg"
+                    alt="Yes" /></td></tr
               ><tr
                 ><th
                   >Hold site settings (ACF options pages) for review, with
                   Pro</th
-                ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
-                ><td><img src="/assets/icons/status-no.svg" alt="No" /></td
+                ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                ><td><img src="./assets/icons/status-no.svg" alt="No" /></td
                 ><td
-                  ><img src="/assets/icons/status-yes.svg" alt="Yes" /></td></tr
+                  ><img
+                    src="./assets/icons/status-yes.svg"
+                    alt="Yes" /></td></tr
               ><tr
                 ><th>A named reviewer, approval and a history</th
-                ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
-                ><td><img src="/assets/icons/status-no.svg" alt="No" /></td
-                ><td><img src="/assets/icons/status-no.svg" alt="No" /></td></tr
+                ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                ><td><img src="./assets/icons/status-no.svg" alt="No" /></td
+                ><td
+                  ><img src="./assets/icons/status-no.svg" alt="No" /></td></tr
               ><tr
                 ><th>Review on the real site, nothing to sync back</th
-                ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
-                ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
-                ><td><img src="/assets/icons/status-no.svg" alt="No" /></td></tr
+                ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                ><td
+                  ><img src="./assets/icons/status-no.svg" alt="No" /></td></tr
               ><tr
                 ><th>Schedule a change to a published page</th
-                ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
                 ><td>New posts only</td><td>Manual push</td></tr
               ><tr
                 ><th>Undo a published change in one step</th
-                ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
                 ><td>One post&#39;s revisions</td><td>From a backup</td></tr
               ></tbody
             ></table
@@ -717,51 +908,30 @@
         ><h2 id="pricing-title"
           >Free to start. Every integration in one licence.</h2
         ><p class="section-intro"
-          >The core plugin is free: Site preview, versions, approvals,
-          scheduling and revert. Pro adds the integrations for the plugins your
-          sites run on, and every paid plan includes all of them.</p
-        ><div class="price-grid price-grid--4"
+          >Start with the core approval workflow for free. Every Pro plan
+          includes all plugin integrations.</p
+        ><div class="price-grid"
           ><article class="price-card"
             ><h3>Free</h3><p class="price">$0</p
-            ><p>The whole review workflow.</p
-            ><ul
-              ><li>Site preview of unsaved changes</li
-              ><li>Versions held for review</li
-              ><li>Approval, scheduling and revert</li
-              ><li>Share links and the Reviewer role</li></ul
-            ><a href="/download/">Download free</a></article
+            ><p class="plan-capacity">The core approval workflow.</p
+            ><a href="./download/">Download free</a></article
           ><article class="price-card"
             ><h3>Single</h3><p class="price">$69 <small>/ year</small></p
-            ><p>For one live site.</p
-            ><ul
-              ><li><strong>Everything in Free</strong></li
-              ><li>ACF fields and ACF Pro options pages</li
-              ><li>WPML: each language published in place</li
-              ><li>Yoast SEO in preview</li
-              ><li>Elementor pages and WooCommerce products</li
-              ><li>Signed automatic updates</li></ul
-            ><a href="/checkout-preview/?plan=single">Buy Single</a></article
+            ><p class="plan-capacity">1 live site</p
+            ><a href="./checkout-preview/?plan=single">Buy Single</a></article
           ><article class="price-card featured"
             ><div class="popular">Most Popular</div><h3>Business</h3
             ><p class="price">$149 <small>/ year</small></p
-            ><p>For a studio&#39;s client sites.</p
-            ><ul
-              ><li><strong>Everything in Single</strong></li
-              ><li>5 live sites</li
-              ><li>Staging copies free</li></ul
+            ><p class="plan-capacity">5 live sites</p
             ><a
               class="pill business-cta"
-              href="/checkout-preview/?plan=business"
+              href="./checkout-preview/?plan=business"
               >Buy Business
-              <img src="/assets/icons/arrow-cta.svg" alt="" /></a></article
+              <img src="./assets/icons/arrow-cta.svg" alt="" /></a></article
           ><article class="price-card"
             ><h3>Agency</h3><p class="price">$279 <small>/ year</small></p
-            ><p>For agencies.</p
-            ><ul
-              ><li><strong>Everything in Single</strong></li
-              ><li>Unlimited live sites</li
-              ><li>Staging copies free</li></ul
-            ><a href="/checkout-preview/?plan=agency">Buy Agency</a></article
+            ><p class="plan-capacity">Unlimited live sites</p
+            ><a href="./checkout-preview/?plan=agency">Buy Agency</a></article
           ></div
         ><details class="plan-compare"
           ><summary
@@ -782,7 +952,7 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
               ></path></svg></summary
-          ><div class="pc-scroll"
+          ><div class="pc-scroll" tabindex="0"
             ><table class="pc-table"
               ><thead
                 ><tr
@@ -801,78 +971,85 @@
               ><tbody
                 ><tr
                   ><th scope="row">Site preview</th
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
                   ><td
                     ><img
-                      src="/assets/icons/status-yes.svg"
+                      src="./assets/icons/status-yes.svg"
                       alt="Yes" /></td></tr
                 ><tr
                   ><th scope="row">Versions, review and approval</th
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
                   ><td
                     ><img
-                      src="/assets/icons/status-yes.svg"
+                      src="./assets/icons/status-yes.svg"
                       alt="Yes" /></td></tr
                 ><tr
                   ><th scope="row">Scheduling and revert</th
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
                   ><td
                     ><img
-                      src="/assets/icons/status-yes.svg"
+                      src="./assets/icons/status-yes.svg"
                       alt="Yes" /></td></tr
                 ><tr
-                  ><th scope="row">Share links</th
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><th scope="row">Share links and the Reviewer role</th
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
                   ><td
                     ><img
-                      src="/assets/icons/status-yes.svg"
+                      src="./assets/icons/status-yes.svg"
                       alt="Yes" /></td></tr
                 ><tr
                   ><th scope="row">ACF fields and options pages</th
                   ><td class="pc-no"
-                    ><img src="/assets/icons/status-no.svg" alt="No" /></td
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                    ><img src="./assets/icons/status-no.svg" alt="No" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
                   ><td
                     ><img
-                      src="/assets/icons/status-yes.svg"
+                      src="./assets/icons/status-yes.svg"
                       alt="Yes" /></td></tr
                 ><tr
                   ><th scope="row">WPML languages</th
                   ><td class="pc-no"
-                    ><img src="/assets/icons/status-no.svg" alt="No" /></td
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                    ><img src="./assets/icons/status-no.svg" alt="No" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
                   ><td
                     ><img
-                      src="/assets/icons/status-yes.svg"
+                      src="./assets/icons/status-yes.svg"
                       alt="Yes" /></td></tr
                 ><tr
                   ><th scope="row">Yoast SEO in preview</th
                   ><td class="pc-no"
-                    ><img src="/assets/icons/status-no.svg" alt="No" /></td
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
-                  ><td><img src="/assets/icons/status-yes.svg" alt="Yes" /></td
+                    ><img src="./assets/icons/status-no.svg" alt="No" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
                   ><td
                     ><img
-                      src="/assets/icons/status-yes.svg"
+                      src="./assets/icons/status-yes.svg"
                       alt="Yes" /></td></tr
                 ><tr
                   ><th scope="row">Updates</th><td><span>Zip download</span></td
                   ><td><span>Signed</span></td
                   ><td><span>Signed</span></td
                   ><td><span>Signed</span></td></tr
-                ></tbody
-              ></table
-            ></div
+                ><tr
+                  ><th scope="row">Elementor pages and WooCommerce products</th
+                  ><td class="pc-no"
+                    ><img src="./assets/icons/status-no.svg" alt="No" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td><img src="./assets/icons/status-yes.svg" alt="Yes" /></td
+                  ><td
+                    ><img
+                      src="./assets/icons/status-yes.svg"
+                      alt="Yes" /></td></tr></tbody></table></div
           ><p class="pc-note"
             >Only live, public sites count toward your plan. Prices in USD.</p
           ></details
@@ -893,10 +1070,10 @@
                 ></div
               ><a
                 class="pill founder-cta"
-                href="/checkout-preview/?plan=lifetime_single"
+                href="./checkout-preview/?plan=lifetime_single"
                 aria-label="Buy lifetime, 1 site"
                 >Buy lifetime
-                <img src="/assets/icons/arrow-cta.svg" alt="" /></a></div
+                <img src="./assets/icons/arrow-cta.svg" alt="" /></a></div
             ><div class="founder-offer"
               ><div class="founder-figures"
                 ><span class="founder-sites">5 sites</span
@@ -905,10 +1082,10 @@
                 ></div
               ><a
                 class="pill founder-cta"
-                href="/checkout-preview/?plan=lifetime"
+                href="./checkout-preview/?plan=lifetime"
                 aria-label="Buy lifetime, 5 sites"
                 >Buy lifetime
-                <img src="/assets/icons/arrow-cta.svg" alt="" /></a></div
+                <img src="./assets/icons/arrow-cta.svg" alt="" /></a></div
             ><span class="founder-seats"
               >Launch price for the first 100 customers: 100 left</span
             ></div
@@ -977,7 +1154,7 @@
       ></main
     ><footer id="footer"
       ><img
-        src="/assets/brand/signoffwp-logo.svg"
+        src="./assets/brand/signoffwp-logo.svg"
         alt="SignoffWP"
         width="461"
         height="88"
@@ -988,16 +1165,17 @@
         ><a href="#faq">FAQ</a><a href="#pricing">Pricing</a
         ><a href="mailto:support@signoffwp.com">Contact</a
         ><a href="https://localewp.com" rel="noopener">LocaleWP</a
-        ><a class="foot-legal" href="/privacy/">Privacy</a
-        ><a class="foot-legal" href="/terms/">Terms</a
-        ><a class="foot-legal" href="/refund/">Refund</a></nav
-      ><p
-        ><span class="foot-langs" aria-label="Languages"
-          ><a href="/" hreflang="en" lang="en" aria-current="page">English</a> ·
-          <a href="/zh-cn/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> ·
-          <a href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></span
-        ><br />© 2026 SignoffWP. Nothing goes live unsigned.</p
+        ><a class="foot-legal" href="./privacy/">Privacy</a
+        ><a class="foot-legal" href="./terms/">Terms</a
+        ><a class="foot-legal" href="./refund/">Refund</a></nav
+      ><div class="footer-meta"
+        ><p>© 2026 SignoffWP. Nothing goes live unsigned.</p
+        ><nav class="foot-langs" aria-label="Languages"
+          ><a href="./" hreflang="en" lang="en" aria-current="page">English</a>
+          · <a href="./zh-cn/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> ·
+          <a href="./zh-tw/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav
+        ></div
       ></footer
     >
-  </body></html
->
+    <script type="module" src="./scripts/home-preview.js"></script></body
+></html>
