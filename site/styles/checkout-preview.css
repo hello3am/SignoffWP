@@ -1,145 +1,90 @@
-.legal[data-astro-cid-sb6l2mzp] {
-  width: min(68ch, 100%);
-  padding: clamp(8rem, 14vw, 11rem) var(--signoffwp-space-5)
-    clamp(4rem, 8vw, 6rem);
-  margin: 0 auto;
-}
-.legal-kicker[data-astro-cid-sb6l2mzp] {
-  margin: 0 0 var(--signoffwp-space-2);
-  color: var(--signoffwp-color-accent);
-  font-weight: var(--signoffwp-weight-semibold);
-  line-height: var(--signoffwp-leading-body-tight);
-}
-.legal[data-astro-cid-sb6l2mzp] h1[data-astro-cid-sb6l2mzp] {
-  margin: 0 0 var(--signoffwp-space-3);
-  font: var(--signoffwp-weight-bold) clamp(2.4rem, 5vw, 3.25rem) / 1
-    var(--signoffwp-font-display);
-  letter-spacing: var(--signoffwp-tracking-tight);
-}
-.legal-meta[data-astro-cid-sb6l2mzp] {
-  margin: 0 0 var(--signoffwp-space-9);
-  color: var(--signoffwp-color-text-muted);
-  font-size: 14px;
-}
-.legal-body[data-astro-cid-sb6l2mzp] h2 {
-  margin: var(--signoffwp-space-9) 0 var(--signoffwp-space-3);
-  font: var(--signoffwp-weight-bold) 24px / 1.25 var(--signoffwp-font-display);
-  letter-spacing: var(--signoffwp-tracking-tight);
-}
-.legal-body[data-astro-cid-sb6l2mzp] p,
-.legal-body[data-astro-cid-sb6l2mzp] li {
-  line-height: var(--signoffwp-leading-prose);
-  color: var(--signoffwp-color-text-muted);
-}
-.legal-body[data-astro-cid-sb6l2mzp] p {
-  margin: 0 0 var(--signoffwp-space-4);
-}
-.legal-body[data-astro-cid-sb6l2mzp] strong {
-  color: var(--signoffwp-color-text);
-  font-weight: var(--signoffwp-weight-semibold);
-}
-.legal-body[data-astro-cid-sb6l2mzp] ul {
-  margin: 0 0 var(--signoffwp-space-4);
-  padding-left: 1.2rem;
-}
-.legal-body[data-astro-cid-sb6l2mzp] li {
-  margin-bottom: var(--signoffwp-space-2);
-}
-.legal-body[data-astro-cid-sb6l2mzp] a,
-.legal-foot[data-astro-cid-sb6l2mzp] a[data-astro-cid-sb6l2mzp] {
-  color: var(--signoffwp-color-accent-strong);
-  text-underline-offset: 2px;
-  text-decoration: underline;
-}
-.legal-foot[data-astro-cid-sb6l2mzp] {
-  margin: var(--signoffwp-space-9) 0 0;
-  padding-top: var(--signoffwp-space-5);
-  border-top: 1px solid var(--signoffwp-color-border);
-  color: var(--signoffwp-color-text-muted);
-  font-size: 14px;
-  line-height: var(--signoffwp-leading-prose);
-}
-@media (width<=900px) {
-  .legal[data-astro-cid-sb6l2mzp] {
-    padding-top: 7rem;
-  }
-}
-.il-form[data-astro-cid-j2unvyck] {
-  gap: var(--signoffwp-space-3);
-  margin: var(--signoffwp-space-6) 0 var(--signoffwp-space-2);
+.il-form {
   display: grid;
+  gap: 9px;
+  width: min(100%, 600px);
+  margin: 0 auto 18px;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid var(--signoffwp-color-border);
+  border-radius: var(--signoffwp-radius-card);
+  background: var(--signoffwp-color-surface-raised);
+  box-shadow: var(--card-depth);
 }
-.il-form[data-astro-cid-j2unvyck] label[data-astro-cid-j2unvyck] {
-  font-weight: var(--signoffwp-weight-semibold);
+.il-form label {
+  color: var(--ink);
   font-size: 14px;
+  font-weight: 650;
 }
-.il-form[data-astro-cid-j2unvyck] input[data-astro-cid-j2unvyck],
-.il-form[data-astro-cid-j2unvyck] select[data-astro-cid-j2unvyck],
-.il-form[data-astro-cid-j2unvyck] textarea[data-astro-cid-j2unvyck] {
-  font: inherit;
-  color: var(--signoffwp-color-text);
+.il-form > label:not(:first-child) {
+  margin-block-start: 9px;
+}
+.il-form :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 13px;
   border: 1px solid var(--signoffwp-color-border);
   border-radius: var(--signoffwp-radius-card-sm);
-  background: var(--signoffwp-color-surface-raised);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.45;
 }
-.il-form[data-astro-cid-j2unvyck] input[data-astro-cid-j2unvyck],
-.il-form[data-astro-cid-j2unvyck] select[data-astro-cid-j2unvyck] {
-  height: var(--signoffwp-control-height, 46px);
-  padding: 0 var(--signoffwp-space-4);
-}
-.il-form[data-astro-cid-j2unvyck] textarea[data-astro-cid-j2unvyck] {
-  padding: var(--signoffwp-space-3) var(--signoffwp-space-4);
+.il-form textarea {
   resize: vertical;
-  border-radius: 16px;
 }
-.il-form[data-astro-cid-j2unvyck] input[data-astro-cid-j2unvyck]:focus-visible,
-.il-form[data-astro-cid-j2unvyck] select[data-astro-cid-j2unvyck]:focus-visible,
-.il-form[data-astro-cid-j2unvyck]
-  textarea[data-astro-cid-j2unvyck]:focus-visible {
-  outline: 2px solid var(--signoffwp-color-accent);
-  outline-offset: 1px;
+.il-form select {
+  appearance: none;
+  height: 48px;
+  padding-inline-end: 32px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    right 18px center,
+    right 13px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
 }
-.il-btn[data-astro-cid-j2unvyck] {
-  margin-top: var(--signoffwp-space-2);
-  height: 46px;
-  padding: 0 var(--signoffwp-space-5);
-  border: 1px solid var(--signoffwp-color-accent);
-  border-radius: 10px;
-  background: var(--signoffwp-color-accent);
-  color: var(--signoffwp-color-text-inverse);
-  font: inherit;
-  font-weight: var(--signoffwp-weight-medium);
-  cursor: pointer;
-  justify-content: center;
-  justify-self: start;
-  align-items: center;
-  display: inline-flex;
+@media (forced-colors: active) {
+  .il-form select {
+    appearance: auto;
+    background-image: none;
+  }
 }
-.il-btn[data-astro-cid-j2unvyck]:hover {
-  background: var(--signoffwp-color-accent-strong);
-  border-color: var(--signoffwp-color-accent-strong);
-}
-.il-btn[data-astro-cid-j2unvyck]:focus-visible {
+.il-form :is(input, select, textarea):focus-visible {
   outline: 2px solid var(--signoffwp-color-accent);
   outline-offset: 2px;
 }
-.il-muted[data-astro-cid-j2unvyck] {
-  color: var(--signoffwp-color-text-muted);
-  font-weight: var(--signoffwp-weight-regular);
+.il-form button {
+  justify-self: start;
+  margin-block-start: 12px;
+  font-family: inherit;
+  cursor: pointer;
 }
-.il-small[data-astro-cid-j2unvyck] {
+.il-muted {
+  color: var(--muted);
+  font-weight: 400;
+}
+.legal-body .il-small,
+.legal-body #preview-submit-status {
   font-size: 14px;
 }
-.il-error[data-astro-cid-j2unvyck] {
-  padding: var(--signoffwp-space-3) var(--signoffwp-space-4);
+.legal-body .il-small {
+  width: min(100%, 600px);
+  margin-inline: auto;
+}
+.legal-body #preview-submit-status {
+  margin: 4px 0 0;
+  padding: 10px 12px;
   border-radius: var(--signoffwp-radius-card-sm);
   background: var(--signoffwp-color-accent-soft);
-  color: var(--signoffwp-color-text) !important;
+  color: var(--signoffwp-color-accent-deep);
 }
-.il-hp[data-astro-cid-j2unvyck] {
+.il-hp {
   width: 1px;
   height: 1px;
   position: absolute;
-  left: -10000px;
+  inset-inline-start: -10000px;
   overflow: hidden;
 }

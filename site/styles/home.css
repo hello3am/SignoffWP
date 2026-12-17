@@ -6,7 +6,6 @@
   --surface: #fff;
   --surface-muted: var(--signoffwp-color-surface);
   --line: var(--signoffwp-color-border);
-  --carbon: #111216;
   --graphite: #1c1e24;
   --on-dark: #fafafa;
   --on-dark-muted: #c2c5ce;
@@ -16,7 +15,6 @@
   --approved-surface: #e4f8ed;
   --pending: #794305;
   --pending-surface: #fff1d7;
-  --card-depth: 0 24px 42px -29px #0c1f4757, 0 6px 14px -8px #14234a2b;
   background:
     linear-gradient(
       #ffffffc7,
@@ -85,124 +83,6 @@
   height: 53%;
   object-fit: contain;
   filter: brightness(0) invert(1);
-}
-
-.home-page .site-header {
-  position: relative;
-  top: 0;
-  left: auto;
-  z-index: 120;
-  transform: none;
-  width: 100%;
-  height: auto;
-  min-height: 72px;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  padding: 0 var(--grid-edge);
-  background: transparent;
-  color: var(--ink);
-}
-.home-page .brand,
-.home-page .brand img {
-  height: clamp(23px, 2.3vw, 32px);
-}
-.home-page .site-header nav {
-  display: flex;
-  justify-content: center;
-  background: transparent;
-  border-radius: 0;
-  gap: clamp(18px, 2.25vw, 34px);
-  height: auto;
-  padding: 0;
-  font-size: 14px;
-  font-weight: 600;
-}
-.home-page .site-header nav a {
-  display: grid;
-  min-height: 44px;
-  align-items: center;
-}
-.home-page .site-header nav a:hover {
-  opacity: 1;
-  color: var(--signoffwp-color-accent);
-}
-.home-page .site-header .lang-link {
-  color: var(--muted);
-  white-space: nowrap;
-}
-.home-page .start-free {
-  height: 43px;
-  min-width: 111px;
-  font-size: 14px;
-  border-radius: 100px;
-  background: var(--carbon);
-}
-.home-page .start-free:hover {
-  background: var(--signoffwp-color-accent);
-}
-.home-page :is(.sticky-brand, .sticky-brand img) {
-  height: 22.3px;
-}
-.home-page .sticky-header nav a:hover {
-  color: var(--signoffwp-color-accent);
-}
-.mobile-language {
-  display: none;
-  position: relative;
-}
-.mobile-language > summary {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  color: var(--ink);
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-  list-style: none;
-}
-.site-header .mobile-language > summary {
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--surface);
-}
-.mobile-language > summary::-webkit-details-marker {
-  display: none;
-}
-.mobile-language[open] > summary,
-.mobile-language li > a[aria-current="page"] {
-  color: var(--signoffwp-color-accent-strong);
-}
-.site-header .mobile-language[open] > summary,
-.mobile-language li > a[aria-current="page"] {
-  background: var(--signoffwp-color-accent-soft);
-}
-.mobile-language-options {
-  position: absolute;
-  z-index: 1;
-  inset-block-start: calc(100% + 8px);
-  inset-inline-end: 0;
-  min-width: 140px;
-  margin: 0;
-  padding: 5px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: var(--surface);
-  box-shadow: var(--card-depth);
-  list-style: none;
-}
-.mobile-language-options a {
-  display: grid;
-  min-height: 44px;
-  align-items: center;
-  padding: 5px 11px;
-  border-radius: 9px;
-  font-size: 14px;
-  line-height: 1.25;
-  white-space: nowrap;
-}
-.mobile-language-options a:hover {
-  background: var(--surface-muted);
 }
 
 .hero {
@@ -366,54 +246,6 @@
   justify-content: center;
   gap: 10px 12px;
   margin-top: 32px;
-}
-.pill,
-.price-card > a:not(.pill) {
-  display: inline-flex;
-  width: fit-content;
-  min-height: 46px;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 10px 15px;
-  border: 1px solid transparent;
-  border-radius: 9px;
-  font-size: 14px;
-  font-weight: 650;
-  line-height: 1.25;
-  text-align: center;
-  transition:
-    background var(--signoffwp-duration-fast),
-    color var(--signoffwp-duration-fast);
-}
-.pill img {
-  flex: none;
-  height: 17px;
-  width: 17px;
-}
-.pill-dark {
-  background: var(--signoffwp-color-accent);
-  color: #fff;
-  box-shadow: 0 8px 18px #1262e533;
-}
-.pill-dark:hover {
-  background: var(--signoffwp-color-accent-strong);
-}
-.pill-light,
-.pill-white {
-  background: #fff;
-  color: var(--signoffwp-color-accent-strong);
-  border-color: var(--signoffwp-color-border);
-}
-.pill-light:hover,
-.pill-white:hover {
-  background: var(--signoffwp-color-accent-soft);
-}
-.hero-actions .pill {
-  border-radius: 100px;
-  min-height: 50px;
-  padding-inline: 20px;
-  font-size: 15px;
 }
 .hero-actions .pill-light {
   color: var(--ink);
@@ -1934,31 +1766,6 @@
   margin: 0 0 15px;
   color: var(--muted);
 }
-.home-page footer {
-  background: var(--surface);
-  row-gap: clamp(20px, 2.8vw, 38px);
-}
-.footer-meta {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 20px;
-  color: var(--muted);
-  font-size: 13px;
-}
-.footer-meta p {
-  margin: 0;
-}
-.footer-meta .foot-langs {
-  justify-content: flex-end;
-  gap: 2px 6px;
-  margin-inline-start: auto;
-  font-size: inherit;
-  font-weight: inherit;
-}
-
 html[lang="zh-Hans"] {
   --signoffwp-font-display:
     "Mona Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
@@ -1998,41 +1805,6 @@ html[lang^="zh"] .hero h1 {
 }
 
 @media (width <= 960px) {
-  .home-page :is(.site-header, .sticky-header) {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    column-gap: clamp(7px, 2vw, 12px);
-  }
-  .home-page .site-header {
-    min-height: 64px;
-    padding-block: 10px;
-  }
-  .home-page :is(.site-header, .sticky-header) > nav {
-    display: none;
-  }
-  .home-page :is(.brand, .brand img) {
-    height: clamp(20px, 5.9vw, 25px);
-  }
-  .mobile-language {
-    display: block;
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .home-page .start-free {
-    grid-column: 3;
-    grid-row: 1;
-    min-height: 44px;
-  }
-  .home-page .sticky-header {
-    top: 12px;
-    width: min(700px, 100% - 24px);
-    height: 52px;
-    padding-inline: 15px 6px;
-  }
-  .home-page .sticky-start {
-    width: 108px;
-    height: 42px;
-    font-size: 13px;
-  }
   .hero-layout {
     padding-block: clamp(52px, 8vw, 80px) clamp(38px, 7vw, 61px);
   }
@@ -2041,15 +1813,6 @@ html[lang^="zh"] .hero h1 {
   }
   .hero h1 {
     font-size: clamp(62px, 9.15vw, 90px);
-  }
-}
-
-@media (width <= 900px) {
-  html:has(.home-page) {
-    scroll-padding-top: 76px;
-  }
-  .home-page :is(.sticky-brand, .sticky-brand img) {
-    height: 19.7px;
   }
 }
 

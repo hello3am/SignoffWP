@@ -35,10 +35,15 @@
       type="module"
       src="../_astro/Site.astro_astro_type_script_index_0_lang.2Rkbos6q.js"
     ></script
-    ><link rel="stylesheet" href="../styles/design.css" /><link
+    ><link
+      rel="preload"
+      href="../assets/fonts/MonaSans-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin /><link rel="stylesheet" href="../styles/design.css" /><link
       rel="stylesheet"
       href="../styles/standard-pages.css" /></head
-  ><body
+  ><body class="inner-page"
     ><header class="site-header"
       ><a class="brand" href="../" aria-label="SignoffWP home"
         ><img
@@ -48,7 +53,27 @@
           height="88" /></a
       ><nav aria-label="Primary navigation"
         ><a href="../#features">Features</a><a href="../#comparison">Compare</a
-        ><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a></nav
+        ><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a
+        ><a class="lang-link" href="../zh-cn/" hreflang="zh-Hans" lang="zh-Hans"
+          >简体</a
+        ><a class="lang-link" href="../zh-tw/" hreflang="zh-Hant" lang="zh-Hant"
+          >繁體</a
+        ></nav
+      ><details class="mobile-language"
+        ><summary aria-label="Change language (English)">EN</summary
+        ><ul class="mobile-language-options"
+          ><li
+            ><a tabindex="0" href="../" hreflang="en" lang="en">English</a></li
+          ><li
+            ><a tabindex="0" href="../zh-cn/" hreflang="zh-Hans" lang="zh-Hans"
+              >简体中文</a
+            ></li
+          ><li
+            ><a tabindex="0" href="../zh-tw/" hreflang="zh-Hant" lang="zh-Hant"
+              >繁體中文</a
+            ></li
+          ></ul
+        ></details
       ><a class="start-free" href="../download/">Start Free</a></header
     ><header class="sticky-header" aria-label="Sticky navigation"
       ><a class="sticky-brand" href="../" aria-label="SignoffWP home"
@@ -60,6 +85,21 @@
       ><nav aria-label="Primary navigation"
         ><a href="../#features">Features</a><a href="../#comparison">Compare</a
         ><a href="../#pricing">Pricing</a><a href="../#faq">FAQ</a></nav
+      ><details class="mobile-language"
+        ><summary aria-label="Change language (English)">EN</summary
+        ><ul class="mobile-language-options"
+          ><li
+            ><a tabindex="0" href="../" hreflang="en" lang="en">English</a></li
+          ><li
+            ><a tabindex="0" href="../zh-cn/" hreflang="zh-Hans" lang="zh-Hans"
+              >简体中文</a
+            ></li
+          ><li
+            ><a tabindex="0" href="../zh-tw/" hreflang="zh-Hant" lang="zh-Hant"
+              >繁體中文</a
+            ></li
+          ></ul
+        ></details
       ><a class="sticky-start" href="../download/">Start Free</a></header
     ><main id="top"
       ><article class="legal" data-astro-cid-sb6l2mzp
@@ -201,10 +241,19 @@
         ><a href="../#faq">FAQ</a><a href="../#pricing">Pricing</a
         ><a href="mailto:support@signoffwp.com">Contact</a
         ><a href="https://localewp.com" rel="noopener">LocaleWP</a
-        ><a class="foot-legal" href="../privacy/">Privacy</a
+        ><a class="foot-legal" href="../privacy/" aria-current="page">Privacy</a
         ><a class="foot-legal" href="../terms/">Terms</a
         ><a class="foot-legal" href="../refund/">Refund</a></nav
-      ><p>© 2026 SignoffWP. Nothing goes live unsigned.</p></footer
+      ><div class="footer-meta"
+        ><p>© 2026 SignoffWP. Nothing goes live unsigned.</p
+        ><nav class="foot-langs" aria-label="Language homepages"
+          ><a href="../" hreflang="en" lang="en">English</a> ·
+          <a href="../zh-cn/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> ·
+          <a href="../zh-tw/" hreflang="zh-Hant" lang="zh-Hant"
+            >繁體中文</a
+          ></nav
+        ></div
+      ></footer
     >
   </body></html
 >
