@@ -236,17 +236,21 @@ a {
   align-items: center;
   transition: color var(--signoffwp-duration-fast);
 }
-.site-header .lang-link {
-  color: var(--muted);
-  white-space: nowrap;
-}
 :is(.site-header, .sticky-header) nav a:hover {
   color: var(--signoffwp-color-accent);
+}
+.header-actions {
+  display: flex;
+  position: relative;
+  grid-column: -2;
+  grid-row: 1;
+  align-items: center;
+  justify-self: end;
+  gap: clamp(7px, 2vw, 12px);
 }
 .start-free,
 .sticky-start {
   display: grid;
-  justify-self: end;
   place-items: center;
   border-radius: var(--signoffwp-radius-pill);
   color: var(--signoffwp-color-text-inverse);
@@ -270,7 +274,7 @@ a {
   pointer-events: none;
   background: var(--signoffwp-color-surface-raised);
   border-radius: var(--signoffwp-radius-pill);
-  grid-template-columns: 118px 1fr 117px;
+  grid-template-columns: 118px minmax(0, 1fr) auto;
   align-items: center;
   width: min(700px, 100% - 40px);
   height: 54px;
@@ -313,7 +317,6 @@ a {
   transform: translate(-50%);
 }
 .sticky-start {
-  grid-column: 3;
   width: 117px;
   height: 45px;
   background: #111112;
@@ -323,11 +326,7 @@ a {
   background: var(--signoffwp-color-accent-strong);
 }
 
-.mobile-language {
-  display: none;
-  position: relative;
-}
-.mobile-language > summary {
+.language-picker > summary {
   display: grid;
   width: 44px;
   height: 44px;
@@ -339,28 +338,31 @@ a {
   line-height: 1;
   list-style: none;
 }
-.site-header .mobile-language > summary {
-  border: 1px solid var(--signoffwp-color-border);
+.site-header .language-picker > summary {
   border-radius: 50%;
   background: var(--signoffwp-color-surface-raised);
 }
-.mobile-language > summary::-webkit-details-marker {
+.language-picker > summary::-webkit-details-marker {
   display: none;
 }
-.mobile-language[open] > summary,
-.mobile-language li > a[aria-current="page"] {
+.language-picker[open] > summary,
+.language-options a[aria-current="page"] {
   color: var(--signoffwp-color-accent-strong);
 }
-.site-header .mobile-language[open] > summary,
-.mobile-language li > a[aria-current="page"] {
+.language-options a[aria-current="page"] {
   background: var(--signoffwp-color-accent-soft);
 }
-.mobile-language-options {
+.language-options {
   position: absolute;
   z-index: 1;
   inset-block-start: calc(100% + 8px);
   inset-inline-end: 0;
-  min-width: 140px;
+  inline-size: max-content;
+  min-inline-size: 160px;
+  max-inline-size: min(250px, 100vw - 2 * var(--grid-gutter));
+  max-block-size: min(22rem, 64dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   margin: 0;
   padding: 5px;
   border: 1px solid var(--signoffwp-color-border);
@@ -369,7 +371,7 @@ a {
   box-shadow: var(--card-depth);
   list-style: none;
 }
-.mobile-language-options a {
+.language-options a {
   display: grid;
   min-height: 44px;
   align-items: center;
@@ -377,14 +379,16 @@ a {
   border-radius: 9px;
   font-size: 14px;
   line-height: 1.25;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
-.mobile-language-options a:hover {
+.language-options a:hover {
   background: var(--paper);
 }
+.language-options a:focus-visible {
+  outline-offset: -2px;
+}
 
-.pill,
-.price-card > a:not(.pill) {
+.pill {
   display: inline-flex;
   width: fit-content;
   min-height: 46px;
@@ -495,8 +499,7 @@ footer nav .foot-legal[aria-current="page"] {
 
 @media (width <= 960px) {
   :is(.site-header, .sticky-header) {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    column-gap: clamp(7px, 2vw, 12px);
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .site-header {
     min-height: 64px;
@@ -508,14 +511,7 @@ footer nav .foot-legal[aria-current="page"] {
   :is(.brand, .brand img) {
     height: clamp(20px, 5.9vw, 25px);
   }
-  .mobile-language {
-    display: block;
-    grid-column: 2;
-    grid-row: 1;
-  }
   .start-free {
-    grid-column: 3;
-    grid-row: 1;
     min-height: 44px;
   }
   .sticky-header {

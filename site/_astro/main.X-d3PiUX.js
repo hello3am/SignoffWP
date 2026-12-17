@@ -50,7 +50,7 @@ if (stickyHeader) {
   updateStickyHeader();
 }
 
-const languageMenus = [...document.querySelectorAll(".mobile-language")];
+const languageMenus = [...document.querySelectorAll(".language-picker")];
 if (languageMenus.length) {
   function closeOtherLanguageMenus(event) {
     for (const menu of languageMenus) {
